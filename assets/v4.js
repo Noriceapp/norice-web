@@ -171,15 +171,17 @@
       var res = await Promise.all([getJ('/api/v2/transactions/' + h), getJ('/api/v2/transactions/' + h + '/token-transfers').catch(function () { return { items: [] }; }), getJ('/api/v2/transactions/' + h + '/internal-transactions').catch(function () { return { items: [] }; })]);
       var tx = res[0], tts = res[1].items || [], its = res[2].items || [];
       var me = (tx.from && tx.from.hash || '').toLowerCase();
-      var out = [], inn = [];
-      if (tx.value && tx.value !== '0') out.push(units(tx.value, 18) + ' ETH');
+      var O = {}, I = {};
+      function add(m, sym, v, dec) { if (!m[sym]) m[sym] = { v: 0n, d: dec }; try { m[sym].v += BigInt(v || '0'); } catch (e) {} }
+      if (tx.value && tx.value !== '0') add(O, 'ETH', tx.value, 18);
       tts.forEach(function (t) {
-        var amt = t.total && t.total.value != null ? units(t.total.value, t.total.decimals) : '1';
-        var sym = (t.token && t.token.symbol) || '?';
-        if (t.from && t.from.hash.toLowerCase() === me) out.push(amt + ' ' + sym);
-        if (t.to && t.to.hash.toLowerCase() === me) inn.push(amt + ' ' + sym);
+        var sym = (t.token && t.token.symbol) || '?', v = t.total && t.total.value != null ? t.total.value : '1', d = t.total && t.total.decimals != null ? t.total.decimals : 0;
+        if (t.from && t.from.hash.toLowerCase() === me) add(O, sym, v, d);
+        if (t.to && t.to.hash.toLowerCase() === me) add(I, sym, v, d);
       });
-      its.forEach(function (t) { if (t.to && t.to.hash.toLowerCase() === me && t.value && t.value !== '0') inn.push(units(t.value, 18) + ' ETH'); });
+      its.forEach(function (t) { if (t.to && t.to.hash.toLowerCase() === me && t.value && t.value !== '0') add(I, 'ETH', t.value, 18); });
+      function list(m) { return Object.keys(m).map(function (k) { return units(m[k].v.toString(), m[k].d) + ' ' + k; }); }
+      var out = list(O), inn = list(I);
       var to = tx.to || {}, raw = (tx.raw_input || '').toLowerCase(), sel = raw.slice(0, 10);
       var appr = null;
       if (sel === '0x095ea7b3' && raw.length >= 138) {
