@@ -146,7 +146,7 @@
       var t1 = el('td'), a1 = el('a', { href: BS + '/token/' + p.token, target: '_blank', rel: 'noopener' }, p.symbol);
       t1.appendChild(a1); t1.appendChild(el('span', { class: 'sub' }, (p.tname && p.tname !== p.symbol ? p.tname + ' · ' : '') + p.ttype)); tr.appendChild(t1);
       var t2 = el('td'), a2 = el('a', { href: BS + '/address/' + p.spender, target: '_blank', rel: 'noopener' }, p.sname || short(p.spender));
-      t2.appendChild(a2); t2.appendChild(el('span', { class: 'sub' }, short(p.spender)));
+      t2.appendChild(a2); if (p.sname) t2.appendChild(el('span', { class: 'sub' }, short(p.spender)));
       var tg = el('div'); p.tags.forEach(function (t) { tg.appendChild(el('span', { class: 'tagx ' + t[0] }, t[1])); }); t2.appendChild(tg); tr.appendChild(t2);
       var amt = p.kind === 'nft' ? 'Every NFT in collection' : fmt(p.amount, p.dec) + (p.unlimited ? '' : ' ' + p.symbol);
       tr.appendChild(el('td', { class: 'm' }, amt));
