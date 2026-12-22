@@ -131,15 +131,18 @@
     { n: 'Clean swap', risk: ['LOW RISK', 'var(--ok)'], say: '“Sells 0.42 ETH for USDC to bring your wallet back to 60/40. Nothing else is touched.”', send: '0.42 ETH', back: '1,497.60 USDC', who: 'DEX router · verified · 2 years old', appr: 'exact · 0.42 ETH', flags: [['ok', '✓ VERIFIED'], ['ok', '✓ ALLOWLISTED'], ['ok', '✓ UNDER CAP'], ['ok', '✓ NO NEW APPROVALS']], v: ['ok', '✓ Matches what you asked for', 'Safe to sign.'], can: true },
     { n: 'Drain attempt', risk: ['BLOCKED', 'var(--bad)'], say: '“Gives an unknown address permission to spend all of your USDC, forever.”', send: '0 now · everything later', back: 'nothing', who: 'plain wallet · no code · 2 hours old', appr: 'UNLIMITED · never expires', flags: [['bad', '✕ UNLIMITED APPROVAL'], ['bad', '✕ SPENDER HAS NO CODE'], ['bad', '✕ NOT ALLOWLISTED']], v: ['bad', '✕ Blocked before it reached you', 'Your agent was told to approve only what the trade needs.'], can: false },
     { n: 'Fresh token', risk: ['NEEDS YOU', 'var(--warn)'], say: '“Buys 200 USDC of a token launched yesterday. Sell tax unknown.”', send: '200 USDC', back: '≈ 41,200 NEW', who: 'token contract · 19 hours old', appr: 'exact · 200 USDC', flags: [['ok', '✓ UNDER CAP'], ['warn', '! CONTRACT UNDER 7 DAYS'], ['warn', '! LOW LIQUIDITY']], v: ['warn', '! Held for your decision', 'Your rule holds tokens younger than 7 days.'], can: true },
+    { n: 'Simulate before signing', sim: true },
     { n: 'Paste a real tx', live: true }
   ];
   var sIdx = 0;
   function renderScen() {
     seg($('scen'), scen.map(function (s) { return s.n; }), sIdx, function (i) { sIdx = i; renderScen(); });
     var s = scen[sIdx];
-    $('txf').hidden = !s.live; $('scen-note').textContent = s.live ? 'Read-only. Data comes straight from the Robinhood Chain explorer.' : 'Demo only. No real transaction is sent.';
-    setLabels(!!s.live);
+    $('txf').hidden = !s.live; $('simf').hidden = !s.sim;
+    $('scen-note').textContent = s.live ? 'Read-only. Data comes straight from the Robinhood Chain explorer.' : s.sim ? 'Runs the request against the live chain in a sandbox. Nothing is signed or sent.' : 'Demo only. No real transaction is sent.';
+    setLabels(s.sim ? 'sim' : !!s.live);
     if (s.live) { renderReal(); return; }
+    if (s.sim) { renderSim(); return; }
     var r = $('r-risk'); r.textContent = s.risk[0]; r.style.color = s.risk[1];
     $('r-say').textContent = s.say; $('r-send').textContent = s.send; $('r-back').textContent = s.back; $('r-who').textContent = s.who; $('r-appr').textContent = s.appr;
     var F = $('r-flags'); F.textContent = ''; s.flags.forEach(function (f) { F.appendChild(el('span', { class: 'flag ' + f[0] }, f[1])); });
@@ -150,7 +153,7 @@
   var EXP = 'https://robinhoodchain.blockscout.com';
   var real = null, realBusy = false;
   function setLabels(live) {
-    var L = live ? ['What left the wallet', 'What came back', 'Other side', 'Approval'] : ['You send', 'Worst case back', 'Other side', 'Approval'];
+    var L = live === 'sim' ? ['Would leave the wallet', 'Would come back', 'Other side', 'New approval'] : live ? ['What left the wallet', 'What came back', 'Other side', 'Approval'] : ['You send', 'Worst case back', 'Other side', 'Approval'];
     ['l-send', 'l-back', 'l-who', 'l-appr'].forEach(function (id, i) { $(id).textContent = L[i]; });
   }
   function units(v, dec) {
@@ -193,6 +196,7 @@
         appr = { spender: '0x' + raw.slice(34, 74), sname: '', all: raw.slice(-1) === '1', nft: true };
       }
       real = { tx: tx, out: out, inn: inn, appr: appr, to: to, hash: h };
+      try { var u = new URL(location.href); u.searchParams.delete('wallet'); u.searchParams.set('tx', h); u.hash = 'receipt'; history.replaceState(null, '', u); } catch (e) {}
     } catch (e) { real = { err: 'Couldn’t find that transaction on Robinhood Chain. Check the hash, or try again in a minute.' }; }
     realBusy = false; renderReal();
   }
@@ -232,8 +236,157 @@
     var fee = tx.fee && tx.fee.value ? units(tx.fee.value, 18) + ' ETH fee' : '';
     d.appendChild(el('small', null, [fee, tx.timestamp ? new Date(tx.timestamp).toLocaleString() : ''].filter(Boolean).join(' · ')));
     V.appendChild(d);
-    var link = el('a', { href: EXP + '/tx/' + real.hash, target: '_blank', rel: 'noopener', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Explorer ↗');
+    var copy = el('button', { type: 'button', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Copy link');
+    copy.addEventListener('click', function () { if (window.noriceCopyLink) window.noriceCopyLink(copy); });
+    V.appendChild(copy);
+    var link = el('a', { href: EXP + '/tx/' + real.hash, target: '_blank', rel: 'noopener', class: 'btn btn-sm' }, 'Explorer ↗');
     V.appendChild(link);
+  }
+
+  /* ---------- simulate before signing (Robinhood Chain, eth_simulateV1) ---------- */
+  var RPC = 'https://rpc.mainnet.chain.robinhood.com';
+  var T_TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+  var T_APPR = '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';
+  var T_ALLOW = '0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31';
+  var ETHX = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee';
+  var sim = null, simBusy = false, tokCache = {}, addrCache = {};
+  var SIM_EXAMPLE = '{\n  "from": "0x0e673fba1cb3a05bf215b904af0aa2cdbc103d40",\n  "to": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",\n  "value": "0",\n  "data": "0x095ea7b3000000000000000000000000000000000000000000000000000000000000dead' + 'f'.repeat(64) + '"\n}';
+  async function rpcCall(method, params) {
+    var r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: method, params: params }) });
+    var j = await r.json(); if (j.error) { var e = new Error(j.error.message || 'rpc'); e.rpc = true; throw e; } return j.result;
+  }
+  function word(a) { return '0x' + a.slice(26).toLowerCase(); }
+  function parseReq(txt) {
+    var o; try { o = JSON.parse(txt); } catch (e) { throw new Error('That isn’t valid JSON. It should look like the example: from, to, value and data.'); }
+    if (Array.isArray(o)) o = o[0];
+    if (o && o.params && Array.isArray(o.params)) o = o.params[0]; // a raw eth_sendTransaction request
+    var from = String(o.from || ''), to = String(o.to || ''), data = String(o.data || o.input || '0x'), v = o.value == null ? '0' : String(o.value);
+    if (!/^0x[a-fA-F0-9]{40}$/.test(from)) throw new Error('“from” must be the wallet address that would sign (0x…, 42 characters).');
+    if (!/^0x[a-fA-F0-9]{40}$/.test(to)) throw new Error('“to” must be the contract or address the transaction goes to.');
+    if (!/^0x([a-fA-F0-9]{2})*$/.test(data)) throw new Error('“data” must be hex, starting with 0x.');
+    var wei;
+    if (/^0x[a-fA-F0-9]*$/.test(v)) wei = BigInt(v === '0x' ? 0 : v);
+    else if (/^\d+$/.test(v)) wei = BigInt(v);
+    else if (/^\d*\.?\d+\s*(eth)?$/i.test(v.trim())) { var p = v.trim().replace(/eth/i, '').trim().split('.'); wei = BigInt(p[0] || '0') * 10n ** 18n + BigInt(((p[1] || '') + '0'.repeat(18)).slice(0, 18)); }
+    else throw new Error('“value” must be in wei (a whole number or hex), or like “0.01 ETH”.');
+    return { from: from.toLowerCase(), to: to.toLowerCase(), data: data, value: wei };
+  }
+  async function tokInfo(a) {
+    if (tokCache[a]) return tokCache[a];
+    var t = await getJ('/api/v2/tokens/' + a).catch(function () { return null; });
+    if (!t || t.decimals == null) {
+      var d = await rpcCall('eth_call', [{ to: a, data: '0x313ce567' }, 'latest']).catch(function () { return null; });
+      t = { symbol: (t && t.symbol) || shortA(a), decimals: d && d !== '0x' ? String(parseInt(d, 16)) : null, type: t && t.type };
+    }
+    return (tokCache[a] = t);
+  }
+  async function addrInfo(a) {
+    if (addrCache[a]) return addrCache[a];
+    var i = await getJ('/api/v2/addresses/' + a).catch(function () { return null; });
+    if (!i) { var c = await rpcCall('eth_getCode', [a, 'latest']).catch(function () { return null; }); i = { is_contract: c ? c.length > 2 : null, unknown: true }; }
+    return (addrCache[a] = i);
+  }
+  function revertText(err) {
+    if (!err) return '';
+    var d = err.data || '';
+    if (typeof d === 'string' && d.slice(0, 10) === '0x08c379a0' && d.length >= 138) {
+      try { var len = parseInt(d.slice(74, 138), 16), hex = d.slice(138, 138 + len * 2), s = ''; for (var i = 0; i < hex.length; i += 2) s += String.fromCharCode(parseInt(hex.substr(i, 2), 16)); return s.replace(/[^\x20-\x7e]/g, '').slice(0, 120); } catch (e) {}
+    }
+    return (err.message || '').slice(0, 120);
+  }
+  async function runSim(txt) {
+    if (simBusy) return;
+    var req;
+    try { req = parseReq(txt); } catch (e) { sim = { err: e.message }; renderSim(); return; }
+    simBusy = true; sim = { loading: true }; renderSim();
+    try {
+      var call = { from: req.from, to: req.to, data: req.data };
+      if (req.value > 0n) call.value = '0x' + req.value.toString(16);
+      var res, topErr = null;
+      try { res = await rpcCall('eth_simulateV1', [{ blockStateCalls: [{ calls: [call] }], traceTransfers: true, validation: false }, 'latest']); }
+      catch (e) { if (!e.rpc) throw e; topErr = e.message; }
+      var c = res && res[0] && res[0].calls && res[0].calls[0];
+      var ok = !!c && c.status === '0x1';
+      var out = {}, inn = {}, approvals = [];
+      function add(m, k, v) { m[k] = (m[k] || 0n) + v; }
+      (ok ? c.logs : []).forEach(function (l) {
+        var t0 = l.topics[0], addr = l.address.toLowerCase();
+        if (t0 === T_TRANSFER && l.topics.length >= 3) {
+          var f = word(l.topics[1]), t = word(l.topics[2]);
+          var nft = l.topics.length === 4, v = nft ? 1n : BigInt(l.data && l.data !== '0x' ? l.data : '0x0');
+          var key = addr + (nft ? '|nft' : '');
+          if (f === req.from) add(out, key, v);
+          if (t === req.from) add(inn, key, v);
+        } else if (t0 === T_APPR && l.topics.length === 3 && word(l.topics[1]) === req.from) {
+          approvals.push({ token: addr, spender: word(l.topics[2]), amount: BigInt(l.data && l.data !== '0x' ? l.data : '0x0') });
+        } else if (t0 === T_ALLOW && l.topics.length === 3 && word(l.topics[1]) === req.from) {
+          approvals.push({ token: addr, spender: word(l.topics[2]), all: BigInt(l.data || '0x0') === 1n });
+        }
+      });
+      var tokens = {};
+      Object.keys(out).concat(Object.keys(inn)).forEach(function (k) { var a = k.split('|')[0]; if (a !== ETHX) tokens[a] = 1; });
+      approvals.forEach(function (a) { tokens[a.token] = 1; });
+      var TI = {};
+      await Promise.all(Object.keys(tokens).map(function (a) { return tokInfo(a).then(function (t) { TI[a] = t; }); }));
+      var toInfo = await addrInfo(req.to);
+      await Promise.all(approvals.map(function (a) { return addrInfo(a.spender).then(function (i) { a.info = i; }); }));
+      function fmt(m) {
+        return Object.keys(m).filter(function (k) { return m[k] > 0n; }).map(function (k) {
+          var a = k.split('|')[0], nft = /\|nft$/.test(k);
+          if (a === ETHX) return units(m[k].toString(), 18) + ' ETH';
+          var t = TI[a] || {}, sym = (t.symbol || shortA(a)).toString().slice(0, 14);
+          return nft ? m[k].toString() + ' × ' + sym + ' NFT' : units(m[k].toString(), t.decimals == null ? 18 : t.decimals) + ' ' + sym;
+        });
+      }
+      var gp = await rpcCall('eth_gasPrice', []).catch(function () { return null; });
+      var fee = c && gp ? BigInt(c.gasUsed || '0x0') * BigInt(gp) : null;
+      sim = { req: req, ok: ok, why: ok ? '' : (topErr || revertText(c && c.error) || 'The transaction would revert.'), out: fmt(out), inn: fmt(inn), approvals: approvals.map(function (a) {
+        var t = TI[a.token] || {}, sym = (t.symbol || shortA(a.token)).toString().slice(0, 14);
+        return { sym: sym, spender: a.spender, sname: (a.info && a.info.name) || '', isContract: a.info ? a.info.is_contract !== false : true, verified: !!(a.info && a.info.is_verified), all: a.all, zero: a.amount === 0n, unlimited: a.all === true || (a.amount != null && a.amount > 10n ** 40n), amount: a.amount != null ? units(a.amount.toString(), t.decimals == null ? 18 : t.decimals) : '' };
+      }), to: { hash: req.to, name: toInfo && toInfo.name, is_contract: toInfo && toInfo.is_contract, is_verified: toInfo && toInfo.is_verified }, fee: fee };
+    } catch (e) { sim = { err: 'Couldn’t reach Robinhood Chain to run the simulation. Try again in a minute.' }; }
+    simBusy = false; renderSim();
+  }
+  function renderSim() {
+    var F = $('r-flags'), V = $('r-verdict'), r = $('r-risk');
+    $('r-acts').hidden = true; $('r-done').hidden = true; F.textContent = ''; V.textContent = ''; V.className = 'verdict';
+    ['r-send', 'r-back', 'r-who', 'r-appr'].forEach(function (id) { $(id).textContent = '—'; });
+    r.textContent = ''; r.style.color = '';
+    if (!sim) { $('r-say').textContent = 'Paste the transaction your agent, an app or your wallet wants you to sign. Norice runs it against the live chain first and tells you what would happen.'; return; }
+    if (sim.loading) { $('r-say').textContent = 'Running it against Robinhood Chain…'; return; }
+    if (sim.err) { $('r-say').textContent = sim.err; V.className = 'verdict bad'; V.textContent = '✕ ' + sim.err; return; }
+    var to = sim.to, who = to.name || shortA(to.hash), a = sim.approvals.filter(function (x) { return !x.zero && x.all !== false; });
+    var say;
+    if (!sim.ok) say = 'This would fail: ' + sim.why + '. If you signed it you would only lose the network fee.';
+    else {
+      var parts = [];
+      if (sim.out.length || !a.length) parts.push(sim.out.length ? 'Sends ' + sim.out.join(' + ') : 'Sends nothing');
+      if (sim.inn.length) parts.push('gets back ' + sim.inn.join(' + '));
+      a.forEach(function (x) { parts.push('lets ' + (x.sname || shortA(x.spender)) + ' spend ' + (x.all ? 'every NFT in ' + x.sym : x.unlimited ? 'an unlimited amount of your ' + x.sym : x.amount + ' of your ' + x.sym)); });
+      say = parts.join(', ') + (sim.out.length || sim.inn.length ? ', through ' + who : '') + '.';
+      say = say.charAt(0).toUpperCase() + say.slice(1);
+    }
+    $('r-say').textContent = '“' + say + '”';
+    $('r-send').textContent = sim.ok ? (sim.out.length ? sim.out.join(' + ') : 'nothing') : '—';
+    $('r-back').textContent = sim.ok ? (sim.inn.length ? sim.inn.join(' + ') : 'nothing') : '—';
+    $('r-who').textContent = who + (to.is_contract ? (to.is_verified ? ' · verified' : ' · unverified') : to.is_contract === false ? ' · wallet' : '');
+    $('r-appr').textContent = a.length ? a.map(function (x) { return (x.all ? 'ALL ' : x.unlimited ? 'UNLIMITED ' : x.amount + ' ') + x.sym; }).join(' · ') : 'none';
+    var flags = [['ok', '✓ SIMULATED ON LIVE CHAIN']], level = 'ok';
+    if (!sim.ok) { flags.push(['bad', '✕ WOULD FAIL']); level = 'bad'; }
+    if (to.is_contract && !to.is_verified) { flags.push(['warn', '! UNVERIFIED CONTRACT']); if (level === 'ok') level = 'warn'; }
+    a.forEach(function (x) {
+      if (x.unlimited || x.all) { flags.push(['bad', '✕ UNLIMITED APPROVAL']); level = 'bad'; }
+      if (!x.isContract) { flags.push(['bad', '✕ SPENDER HAS NO CODE']); level = 'bad'; }
+    });
+    if (sim.ok && !a.length) flags.push(['ok', '✓ NO NEW APPROVALS']);
+    if (sim.ok && sim.out.length && !sim.inn.length && to.is_contract && level === 'ok') { flags.push(['warn', '! NOTHING COMES BACK']); level = 'warn'; }
+    flags.forEach(function (f) { F.appendChild(el('span', { class: 'flag ' + f[0] }, f[1])); });
+    r.textContent = level === 'ok' ? 'LOOKS NORMAL' : level === 'warn' ? 'CHECK THIS' : 'DON’T SIGN YET';
+    r.style.color = level === 'ok' ? 'var(--ok)' : level === 'warn' ? 'var(--warn)' : 'var(--bad)';
+    V.className = 'verdict ' + level;
+    var d = el('div', null, level === 'ok' ? '✓ Does what it looks like' : level === 'warn' ? '! Worth a second look before signing' : '✕ Don’t sign this as it is');
+    d.appendChild(el('small', null, ['Simulated just now, nothing was sent', sim.fee != null ? 'network fee ≈ ' + units(sim.fee.toString(), 18) + ' ETH' : ''].filter(Boolean).join(' · ')));
+    V.appendChild(d);
   }
 
   function decide(yes) {
@@ -322,30 +475,19 @@
     $('code').textContent = codes[ci][1];
   }
 
-  /* ---------- waitlist ---------- */
-  function setupForm() {
-    var f = $('waitlist'); if (!f) return; var err = $('wl-error');
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = f.email.value.trim(), wallet = f.wallet.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; f.email.focus(); return; }
-      if (wallet && !/^0x[a-fA-F0-9]{40}$/.test(wallet)) { err.textContent = 'A wallet address starts with 0x and has 42 characters.'; f.wallet.focus(); return; }
-      err.textContent = '';
-      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          var box = f.parentNode; box.textContent = '';
-          var d = el('div', { class: 'verdict ok', style: 'margin:26px' }); var t = el('div', null, "✓ You're on the list"); t.appendChild(el('small', null, "We'll email " + email + ' when your wave opens.')); d.appendChild(t); box.appendChild(d);
-        })
-        .catch(function () { btn.disabled = false; btn.textContent = 'Join the waitlist'; err.textContent = "Couldn't send that. Please try again in a minute."; });
-    });
-  }
-
   function init() {
-    setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); setupForm(); render();
+    setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); render();
     $('run-swap').addEventListener('click', runSwap); $('run-drain').addEventListener('click', runDrain);
     $('txf').addEventListener('submit', function (e) { e.preventDefault(); readTx($('txh').value.trim()); });
+    $('simf').addEventListener('submit', function (e) { e.preventDefault(); runSim($('simq').value); });
+    $('sim-ex').addEventListener('click', function () { $('simq').value = SIM_EXAMPLE; runSim(SIM_EXAMPLE); });
+    try {
+      var qtx = new URLSearchParams(location.search).get('tx');
+      if (qtx) { sIdx = scen.length - 1; renderScen(); $('txh').value = qtx; readTx(qtx.trim()); }
+    } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sim]'), function (a) {
+      a.addEventListener('click', function () { sIdx = scen.length - 2; renderScen(); setTimeout(function () { var i = $('simq'); if (i) i.focus({ preventScroll: true }); }, 400); });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-live-receipt]'), function (a) {
       a.addEventListener('click', function () { sIdx = scen.length - 1; renderScen(); setTimeout(function () { var i = $('txh'); if (i) i.focus({ preventScroll: true }); }, 400); });
     });

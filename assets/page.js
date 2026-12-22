@@ -20,7 +20,7 @@
       '<div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">' +
       '<div class="drawer-top"><span class="flabel">MENU</span><button type="button" class="drawer-x" data-close aria-label="Close menu">✕</button></div>' +
       '<nav class="drawer-links">' + items + '</nav>' +
-      '<a href="' + home + '#list" class="btn btn-blue drawer-cta">Join the waitlist →</a>' +
+      '<a href="' + home + '#check" class="btn btn-blue drawer-cta">Check your wallet →</a>' +
       '<div class="drawer-foot"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><span class="micro">Swipe right to close</span></div>' +
       '</div>';
     doc.body.appendChild(drawer);
