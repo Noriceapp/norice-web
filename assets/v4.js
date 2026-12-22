@@ -130,18 +130,110 @@
   var scen = [
     { n: 'Clean swap', risk: ['LOW RISK', 'var(--ok)'], say: '“Sells 0.42 ETH for USDC to bring your wallet back to 60/40. Nothing else is touched.”', send: '0.42 ETH', back: '1,497.60 USDC', who: 'DEX router · verified · 2 years old', appr: 'exact · 0.42 ETH', flags: [['ok', '✓ VERIFIED'], ['ok', '✓ ALLOWLISTED'], ['ok', '✓ UNDER CAP'], ['ok', '✓ NO NEW APPROVALS']], v: ['ok', '✓ Matches what you asked for', 'Safe to sign.'], can: true },
     { n: 'Drain attempt', risk: ['BLOCKED', 'var(--bad)'], say: '“Gives an unknown address permission to spend all of your USDC, forever.”', send: '0 now · everything later', back: 'nothing', who: 'plain wallet · no code · 2 hours old', appr: 'UNLIMITED · never expires', flags: [['bad', '✕ UNLIMITED APPROVAL'], ['bad', '✕ SPENDER HAS NO CODE'], ['bad', '✕ NOT ALLOWLISTED']], v: ['bad', '✕ Blocked before it reached you', 'Your agent was told to approve only what the trade needs.'], can: false },
-    { n: 'Fresh token', risk: ['NEEDS YOU', 'var(--warn)'], say: '“Buys 200 USDC of a token launched yesterday. Sell tax unknown.”', send: '200 USDC', back: '≈ 41,200 NEW', who: 'token contract · 19 hours old', appr: 'exact · 200 USDC', flags: [['ok', '✓ UNDER CAP'], ['warn', '! CONTRACT UNDER 7 DAYS'], ['warn', '! LOW LIQUIDITY']], v: ['warn', '! Held for your decision', 'Your rule holds tokens younger than 7 days.'], can: true }
+    { n: 'Fresh token', risk: ['NEEDS YOU', 'var(--warn)'], say: '“Buys 200 USDC of a token launched yesterday. Sell tax unknown.”', send: '200 USDC', back: '≈ 41,200 NEW', who: 'token contract · 19 hours old', appr: 'exact · 200 USDC', flags: [['ok', '✓ UNDER CAP'], ['warn', '! CONTRACT UNDER 7 DAYS'], ['warn', '! LOW LIQUIDITY']], v: ['warn', '! Held for your decision', 'Your rule holds tokens younger than 7 days.'], can: true },
+    { n: 'Paste a real tx', live: true }
   ];
   var sIdx = 0;
   function renderScen() {
     seg($('scen'), scen.map(function (s) { return s.n; }), sIdx, function (i) { sIdx = i; renderScen(); });
     var s = scen[sIdx];
+    $('txf').hidden = !s.live; $('scen-note').textContent = s.live ? 'Read-only. Data comes straight from the Robinhood Chain explorer.' : 'Demo only. No real transaction is sent.';
+    setLabels(!!s.live);
+    if (s.live) { renderReal(); return; }
     var r = $('r-risk'); r.textContent = s.risk[0]; r.style.color = s.risk[1];
     $('r-say').textContent = s.say; $('r-send').textContent = s.send; $('r-back').textContent = s.back; $('r-who').textContent = s.who; $('r-appr').textContent = s.appr;
     var F = $('r-flags'); F.textContent = ''; s.flags.forEach(function (f) { F.appendChild(el('span', { class: 'flag ' + f[0] }, f[1])); });
     var V = $('r-verdict'); V.className = 'verdict ' + s.v[0]; V.textContent = ''; var d = el('div', null, s.v[1]); d.appendChild(el('small', null, s.v[2])); V.appendChild(d);
     $('r-acts').hidden = !s.can; $('r-done').hidden = true;
   }
+  /* ---------- real transaction receipt (read-only, Robinhood Chain) ---------- */
+  var EXP = 'https://robinhoodchain.blockscout.com';
+  var real = null, realBusy = false;
+  function setLabels(live) {
+    var L = live ? ['What left the wallet', 'What came back', 'Other side', 'Approval'] : ['You send', 'Worst case back', 'Other side', 'Approval'];
+    ['l-send', 'l-back', 'l-who', 'l-appr'].forEach(function (id, i) { $(id).textContent = L[i]; });
+  }
+  function units(v, dec) {
+    try {
+      var b = BigInt(v || '0'), d = BigInt(dec == null ? 18 : dec), base = 10n ** d, w = b / base, f = b % base;
+      var s = w.toLocaleString('en-US');
+      if (f > 0n) { var fs = f.toString().padStart(Number(d), '0').slice(0, 6).replace(/0+$/, ''); if (fs) s += '.' + fs; else if (w === 0n) s = '< 0.000001'; }
+      return s;
+    } catch (e) { return String(v); }
+  }
+  function shortA(a) { return a ? a.slice(0, 6) + '…' + a.slice(-4) : '?'; }
+  async function getJ(p) { var r = await fetch(EXP + p); if (!r.ok) throw new Error(r.status); return r.json(); }
+  async function readTx(h) {
+    if (realBusy) return;
+    if (!/^0x[a-fA-F0-9]{64}$/.test(h)) { real = { err: 'That doesn’t look like a transaction hash. It starts with 0x and has 66 characters.' }; renderReal(); return; }
+    realBusy = true; real = { loading: true }; renderReal();
+    try {
+      var res = await Promise.all([getJ('/api/v2/transactions/' + h), getJ('/api/v2/transactions/' + h + '/token-transfers').catch(function () { return { items: [] }; }), getJ('/api/v2/transactions/' + h + '/internal-transactions').catch(function () { return { items: [] }; })]);
+      var tx = res[0], tts = res[1].items || [], its = res[2].items || [];
+      var me = (tx.from && tx.from.hash || '').toLowerCase();
+      var out = [], inn = [];
+      if (tx.value && tx.value !== '0') out.push(units(tx.value, 18) + ' ETH');
+      tts.forEach(function (t) {
+        var amt = t.total && t.total.value != null ? units(t.total.value, t.total.decimals) : '1';
+        var sym = (t.token && t.token.symbol) || '?';
+        if (t.from && t.from.hash.toLowerCase() === me) out.push(amt + ' ' + sym);
+        if (t.to && t.to.hash.toLowerCase() === me) inn.push(amt + ' ' + sym);
+      });
+      its.forEach(function (t) { if (t.to && t.to.hash.toLowerCase() === me && t.value && t.value !== '0') inn.push(units(t.value, 18) + ' ETH'); });
+      var to = tx.to || {}, raw = (tx.raw_input || '').toLowerCase(), sel = raw.slice(0, 10);
+      var appr = null;
+      if (sel === '0x095ea7b3' && raw.length >= 138) {
+        var spender = '0x' + raw.slice(34, 74), amt = BigInt('0x' + raw.slice(74, 138));
+        var tk = await getJ('/api/v2/tokens/' + to.hash).catch(function () { return {}; });
+        var sp = await getJ('/api/v2/addresses/' + spender).catch(function () { return {}; });
+        appr = { spender: spender, sname: sp.name || '', spContract: !!sp.is_contract, spVerified: !!sp.is_verified, unlimited: amt > 10n ** 40n, zero: amt === 0n, amount: units(amt.toString(), tk.decimals), sym: tk.symbol || '?' };
+      } else if (sel === '0xa22cb465' && raw.length >= 138) {
+        appr = { spender: '0x' + raw.slice(34, 74), sname: '', all: raw.slice(-1) === '1', nft: true };
+      }
+      real = { tx: tx, out: out, inn: inn, appr: appr, to: to, hash: h };
+    } catch (e) { real = { err: 'Couldn’t find that transaction on Robinhood Chain. Check the hash, or try again in a minute.' }; }
+    realBusy = false; renderReal();
+  }
+  function renderReal() {
+    var F = $('r-flags'), V = $('r-verdict'), r = $('r-risk');
+    $('r-acts').hidden = true; $('r-done').hidden = true; F.textContent = ''; V.textContent = ''; V.className = 'verdict';
+    ['r-send', 'r-back', 'r-who', 'r-appr'].forEach(function (id) { $(id).textContent = '—'; });
+    r.textContent = ''; r.style.color = '';
+    if (!real) { $('r-say').textContent = 'Paste a Robinhood Chain transaction hash on the left and Norice turns it into a receipt you can read.'; return; }
+    if (real.loading) { $('r-say').textContent = 'Reading the transaction from Robinhood Chain…'; return; }
+    if (real.err) { $('r-say').textContent = real.err; V.className = 'verdict bad'; V.textContent = '✕ ' + real.err; return; }
+    var tx = real.tx, to = real.to, a = real.appr, failed = tx.status !== 'ok';
+    var who = to.name || shortA(to.hash);
+    var say;
+    if (failed) say = 'This transaction failed. Nothing moved except the network fee.';
+    else if (a && a.nft) say = (a.all ? 'Lets ' : 'Removes permission for ') + (a.sname || shortA(a.spender)) + (a.all ? ' move every NFT in this collection from the wallet.' : ' to move NFTs in this collection.');
+    else if (a) say = a.zero ? 'Removes ' + (a.sname || shortA(a.spender)) + '’s permission to spend ' + a.sym + '. Good housekeeping.' : 'Lets ' + (a.sname || shortA(a.spender)) + ' spend ' + (a.unlimited ? 'an unlimited amount of ' : a.amount + ' ') + a.sym + ' from the wallet, until it is revoked.';
+    else if (real.out.length || real.inn.length) say = (real.out.length ? 'Sends ' + real.out.join(' + ') : 'Sends nothing') + (real.inn.length ? ' and gets back ' + real.inn.join(' + ') : '') + ', through ' + who + '.';
+    else say = 'Calls ' + (tx.method || 'a function') + ' on ' + who + '. No tokens moved in or out of the wallet.';
+    $('r-say').textContent = '“' + say + '”';
+    $('r-send').textContent = real.out.length ? real.out.join(' + ') : 'nothing';
+    $('r-back').textContent = real.inn.length ? real.inn.join(' + ') : 'nothing';
+    $('r-who').textContent = who + (to.is_contract ? (to.is_verified ? ' · verified' : ' · unverified') : ' · wallet');
+    $('r-appr').textContent = a ? (a.nft ? (a.all ? 'ALL NFTs' : 'removed') : (a.zero ? 'revoked' : (a.unlimited ? 'UNLIMITED' : 'exact · ' + a.amount + ' ' + a.sym))) : 'none';
+    var flags = [], level = 'ok';
+    if (failed) { flags.push(['bad', '✕ FAILED']); level = 'bad'; }
+    if (to.is_contract) flags.push(to.is_verified ? ['ok', '✓ VERIFIED CONTRACT'] : ['warn', '! UNVERIFIED CONTRACT']);
+    if (to.is_contract && !to.is_verified && level === 'ok') level = 'warn';
+    if (a && !a.zero && (a.unlimited || a.all)) { flags.push(['bad', '✕ UNLIMITED APPROVAL']); level = 'bad'; }
+    if (a && !a.nft && !a.zero && a.spContract === false) { flags.push(['bad', '✕ SPENDER HAS NO CODE']); level = 'bad'; }
+    if (!a) flags.push(['ok', '✓ NO NEW APPROVALS']);
+    flags.forEach(function (f) { F.appendChild(el('span', { class: 'flag ' + f[0] }, f[1])); });
+    r.textContent = level === 'ok' ? 'LOOKS NORMAL' : level === 'warn' ? 'CHECK THIS' : 'RISKY';
+    r.style.color = level === 'ok' ? 'var(--ok)' : level === 'warn' ? 'var(--warn)' : 'var(--bad)';
+    V.className = 'verdict ' + level;
+    var d = el('div', null, level === 'ok' ? '✓ Nothing unusual found' : level === 'warn' ? '! Worth a second look' : '✕ This one deserves attention');
+    var fee = tx.fee && tx.fee.value ? units(tx.fee.value, 18) + ' ETH fee' : '';
+    d.appendChild(el('small', null, [fee, tx.timestamp ? new Date(tx.timestamp).toLocaleString() : ''].filter(Boolean).join(' · ')));
+    V.appendChild(d);
+    var link = el('a', { href: EXP + '/tx/' + real.hash, target: '_blank', rel: 'noopener', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Explorer ↗');
+    V.appendChild(link);
+  }
+
   function decide(yes) {
     var D = $('r-done'); D.hidden = false; $('r-acts').hidden = true;
     D.className = 'verdict ' + (yes ? 'ok' : 'bad'); D.textContent = yes ? '✓ Signed · confirmed · logged (demo)' : '✕ Rejected · nothing was sent';
@@ -251,6 +343,7 @@
   function init() {
     setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); setupForm(); render();
     $('run-swap').addEventListener('click', runSwap); $('run-drain').addEventListener('click', runDrain);
+    $('txf').addEventListener('submit', function (e) { e.preventDefault(); readTx($('txh').value.trim()); });
     $('r-sign').addEventListener('click', function () { decide(true); }); $('r-reject').addEventListener('click', function () { decide(false); });
     if (!reduce) stepTimer = setInterval(function () { stepIdx = (stepIdx + 1) % 4; renderSteps(); }, 4200);
     setTimeout(runSwap, 900);
