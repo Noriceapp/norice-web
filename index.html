@@ -30,8 +30,8 @@
 <header class="nav">
 <div class="wrap">
 <a href="#top" class="brand" aria-label="Norice home"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a>
-<nav class="links" id="main-links" aria-label="Main"><a href="#how">How it works</a><a href="#check">Wallet check</a><a href="#receipt">Receipt</a><a href="#rules">Guardrails</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a><a href="#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
-<div class="nav-end"><a href="#check" class="btn btn-blue btn-sm">Check wallet</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+<nav class="links" id="main-links" aria-label="Main"><a href="#check">Wallet check</a><a href="#how">How it works</a><a href="#receipt">Receipt</a><a href="#rules">Guardrails</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a><a href="#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
+<div class="nav-end"><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div>
 </header>
 
@@ -48,7 +48,7 @@
 <span class="micro">Non-custodial · no seed phrase, ever · built for Robinhood Chain</span>
 </div>
 
-<div class="stage" aria-label="Interactive demo: agent requests pass through the Norice gate">
+<div class="stage" aria-label="Interactive example: agent requests pass through the Norice gate">
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="dot" id="toast-dot"></span><div><span id="toast-t"></span><small id="toast-s"></small></div></div>
 <div class="net-wrap" id="net-wrap">
 <svg class="net" id="net" viewBox="0 0 520 400" role="img" aria-label="Agents on the left, venues on the right, the Norice star in the middle checks every request">
@@ -63,7 +63,6 @@
 <div class="stage-bar">
 <button type="button" class="btn btn-sm btn-blue" id="run-swap">⚡ Send a swap</button>
 <button type="button" class="btn btn-sm btn-bad" id="run-drain">⛨ Try a drain</button>
-<span class="demo-tag" title="These requests are simulated to show how Norice works">DEMO</span>
 <div class="counts" aria-live="polite"><span>signed <b id="c-ok">0</b></span><span>blocked <b id="c-bad">0</b></span><span>kept <b id="c-kept">$0</b></span></div>
 </div>
 </div>
@@ -72,22 +71,6 @@
 <div class="marquee" aria-label="Works with">
 <p>Plug in the models you like and the places your agent already trades</p>
 <div class="track" id="track"></div>
-</div>
-</section>
-
-<!-- HOW -->
-<section id="how" class="sec">
-<div class="wrap">
-<div class="sec-head">
-<div class="eyebrow">How a send works</div>
-<h2 class="h2">Four steps. <span class="dim">Only the last one moves money.</span></h2>
-<p class="lead">Click a step to see what Norice does there. The model plans, but code checks, and you decide.</p>
-</div>
-<div class="steps" id="steps" role="group" aria-label="Steps"></div>
-<div class="panel" style="margin-top:14px">
-<div class="ph"><span id="term-title">norice://send</span><span class="live">running</span></div>
-<div class="term" id="term"></div>
-</div>
 </div>
 </section>
 
@@ -108,6 +91,22 @@
 </div>
 </section>
 
+<!-- HOW -->
+<section id="how" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">How a send works</div>
+<h2 class="h2">Four steps. <span class="dim">Only the last one moves money.</span></h2>
+<p class="lead">Click a step to see what Norice does there. The model plans, but code checks, and you decide.</p>
+</div>
+<div class="steps" id="steps" role="group" aria-label="Steps"></div>
+<div class="panel" style="margin-top:14px">
+<div class="ph"><span id="term-title">norice://send</span><span class="live">running</span></div>
+<div class="term" id="term"></div>
+</div>
+</div>
+</section>
+
 <!-- RECEIPT -->
 <section class="sec" id="receipt">
 <div class="wrap split">
@@ -118,7 +117,7 @@
 <div class="seg" id="scen" role="group" aria-label="Scenario"></div>
 <form id="simf" class="txf simf" hidden novalidate><label for="simq" class="vh">Transaction request</label><textarea id="simq" rows="6" spellcheck="false" placeholder='{ "from": "0x…", "to": "0x…", "value": "0", "data": "0x…" }'></textarea><button type="submit" class="btn btn-blue btn-sm">Simulate</button><button type="button" class="btn btn-sm" id="sim-ex">Try an example</button></form>
 <form id="txf" class="txf" hidden novalidate><label for="txh" class="vh">Transaction hash</label><input id="txh" placeholder="0x… transaction hash on Robinhood Chain" autocomplete="off" spellcheck="false"><button type="submit" class="btn btn-blue btn-sm">Read it</button></form>
-<span class="micro" id="scen-note">Demo only. No real transaction is sent.</span>
+<span class="micro" id="scen-note">Example scenario. Nothing is sent.</span>
 </div>
 <div class="panel">
 <div class="ph"><span>Signature request</span><span id="r-risk"></span></div>
@@ -301,7 +300,7 @@
 <footer>
 <div class="wrap fgrid">
 <div><a href="#top" class="brand"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a><span class="micro">Agents act. You sign.</span></div>
-<div><span class="flabel">PRODUCT</span><a href="#how">How it works</a><a href="#check">Wallet check</a><a href="#receipt">Receipt reader</a><a href="#rules">Guardrails</a><a href="#pricing">Pricing</a></div>
+<div><span class="flabel">PRODUCT</span><a href="#check">Wallet check</a><a href="#how">How it works</a><a href="#receipt">Receipt reader</a><a href="#rules">Guardrails</a><a href="#pricing">Pricing</a></div>
 <div><span class="flabel">PROJECT</span><a href="/docs.html">Docs</a><a href="#roadmap">Roadmap</a><a href="#trust">Trust</a><a href="https://github.com/Noriceapp/norice-web" target="_blank" rel="noopener">Source code ↗</a></div>
 <div><span class="flabel">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
 <p class="legal">© 2026 Norice. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>
