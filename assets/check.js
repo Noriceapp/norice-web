@@ -1,9 +1,12 @@
-/* Norice Approval Checker — read-only scan of ERC-20 and NFT approvals on Robinhood Chain */
+/* Norice Approval Checker — read-only scan of ERC-20 and NFT approvals on Ethereum and Robinhood Chain */
 (function () {
   'use strict';
-  var RPC = 'https://rpc.mainnet.chain.robinhood.com';
-  var BS = 'https://robinhoodchain.blockscout.com';
-  var CHAIN_HEX = '0x1237'; // 4663
+  var CHAINS = {
+    eth: { name: 'Ethereum', hex: '0x1', rpc: 'https://ethereum-rpc.publicnode.com', bs: 'https://eth.blockscout.com', add: null },
+    rh: { name: 'Robinhood Chain', hex: '0x1237', rpc: 'https://rpc.mainnet.chain.robinhood.com', bs: 'https://robinhoodchain.blockscout.com', add: true }
+  };
+  var chain = 'eth', RPC = CHAINS.eth.rpc, BS = CHAINS.eth.bs, CHAIN_HEX = CHAINS.eth.hex;
+  function setChain(k) { if (!CHAINS[k]) k = 'eth'; chain = k; RPC = CHAINS[k].rpc; BS = CHAINS[k].bs; CHAIN_HEX = CHAINS[k].hex; cache = {}; var s = $('chain'); if (s) s.value = k; }
   var T_APPROVAL = '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';
   var T_FORALL = '0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31';
   var BIG = BigInt('0x' + 'f'.repeat(64));
@@ -37,7 +40,7 @@
     var all = [];
     for (var page = 1; page <= 10; page++) {
       var u = BS + '/api?module=logs&action=getLogs&fromBlock=0&toBlock=latest&topic0=' + topic0 + '&topic1=0x' + pad(owner) + '&topic0_1_opr=and&page=' + page + '&offset=1000';
-      var j = await (await fetch(u)).json();
+      var j = await (await fetch(u, { signal: tmo() })).json();
       var res = Array.isArray(j.result) ? j.result : [];
       all = all.concat(res);
       if (res.length < 1000) break;
@@ -45,6 +48,7 @@
     return all;
   }
   var cache = {};
+  function tmo() { return window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined; }
   async function bsGet(path) {
     if (cache[path]) return cache[path];
     try { var r = await fetch(BS + path); cache[path] = r.ok ? await r.json() : {}; } catch (e) { cache[path] = {}; }
@@ -69,7 +73,7 @@
     if (scanning) return; scanning = true;
     owner = owner.toLowerCase(); current = owner;
     $('scan').disabled = true; $('results').hidden = true; progress(0.05);
-    msg('Reading approval history for ' + short(owner) + '…');
+    msg('Reading approval history for ' + short(owner) + ' on ' + CHAINS[chain].name + '…');
     try {
       var both = await Promise.all([logs(T_APPROVAL, owner), logs(T_FORALL, owner)]);
       progress(0.3);
@@ -112,9 +116,9 @@
       render(owner, live);
       progress(null);
       msg('Scan finished: ' + live.length + ' active approval' + (live.length === 1 ? '' : 's') + '. Results are read-only and not stored.');
-      try { history.replaceState(null, '', '?address=' + owner); } catch (e) {}
+      try { history.replaceState(null, '', '?chain=' + chain + '&address=' + owner); } catch (e) {}
     } catch (e) {
-      progress(null); msg('Could not reach Robinhood Chain data right now. Please try again in a minute.', true);
+      progress(null); msg('Could not reach ' + CHAINS[chain].name + ' data right now. Very busy wallets can take longer; please try again in a minute.', true);
     } finally { scanning = false; $('scan').disabled = false; }
   }
 
@@ -134,7 +138,7 @@
 
   function render(owner, live) {
     $('results').hidden = false;
-    $('r-wallet').textContent = short(owner);
+    $('r-wallet').textContent = CHAINS[chain].name + ' · ' + short(owner);
     $('s-total').textContent = live.length;
     $('s-high').textContent = live.filter(function (p) { return p.risk === 'high'; }).length;
     $('s-unl').textContent = live.filter(function (p) { return p.unlimited || p.kind === 'nft'; }).length;
@@ -174,8 +178,8 @@
     if (id === CHAIN_HEX) return true;
     try { await eth().request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN_HEX }] }); return true; }
     catch (e) {
-      if (e && e.code === 4902) {
-        await eth().request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN_HEX, chainName: 'Robinhood Chain', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: [BS] }] });
+      if (e && e.code === 4902 && CHAINS[chain].add) {
+        await eth().request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN_HEX, chainName: CHAINS[chain].name, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: [BS] }] });
         return true;
       }
       throw e;
@@ -210,7 +214,9 @@
     });
     $('connect').addEventListener('click', async function () { var a = await connect(); if (a) scan(a); });
     if (eth() && eth().on) eth().on('accountsChanged', function (acc) { account = (acc[0] || '').toLowerCase() || null; $('connect').textContent = account ? short(account) : 'Connect wallet'; });
-    var q = new URLSearchParams(location.search).get('address');
+    var sp = new URLSearchParams(location.search), q = sp.get('address');
+    setChain(sp.get('chain') || 'eth');
+    $('chain').addEventListener('change', function () { setChain(this.value); var a = $('addr').value.trim(); if (isAddr(a)) scan(a); });
     if (q && isAddr(q)) { $('addr').value = q; scan(q); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

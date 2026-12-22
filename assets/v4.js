@@ -97,7 +97,7 @@
 
   /* ---------- marquee ---------- */
   function setupMarquee() {
-    var items = [['Claude', 'MODEL'], ['GPT', 'MODEL'], ['Llama', 'LOCAL'], ['Qwen', 'LOCAL'], ['Mistral', 'MODEL'], ['AMM pools', 'DEX'], ['Order books', 'CLOB'], ['Lending', 'DEFI'], ['Bridges', 'INFRA'], ['Price oracles', 'DATA'], ['MCP agents', 'AGENT'], ['Python bots', 'AGENT'], ['Smart accounts', 'WALLET'], ['Hardware wallets', 'WALLET']];
+    var items = [['Bitcoin', 'CHAIN'], ['Ethereum', 'CHAIN'], ['Robinhood Chain', 'CHAIN'], ['Base', 'CHAIN'], ['Arbitrum', 'CHAIN'], ['Claude', 'MODEL'], ['GPT', 'MODEL'], ['Llama', 'LOCAL'], ['Qwen', 'LOCAL'], ['Mistral', 'MODEL'], ['AMM pools', 'DEX'], ['Order books', 'CLOB'], ['Lending', 'DEFI'], ['Bridges', 'INFRA'], ['Price oracles', 'DATA'], ['MCP agents', 'AGENT'], ['Python bots', 'AGENT'], ['Smart accounts', 'WALLET'], ['Hardware wallets', 'WALLET']];
     var T = $('track'); if (!T) return;
     for (var r = 0; r < 2; r++) items.forEach(function (it) {
       var c = el('div', { class: 'chip' }); c.appendChild(el('i')); c.appendChild(document.createTextNode(it[0])); c.appendChild(el('span', null, it[1]));
