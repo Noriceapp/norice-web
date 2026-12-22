@@ -139,7 +139,7 @@
     seg($('scen'), scen.map(function (s) { return s.n; }), sIdx, function (i) { sIdx = i; renderScen(); });
     var s = scen[sIdx];
     $('txf').hidden = !s.live; $('simf').hidden = !s.sim;
-    $('scen-note').textContent = s.live ? 'Read-only. Data comes straight from the Robinhood Chain explorer.' : s.sim ? 'Runs the request against the live chain in a sandbox. Nothing is signed or sent.' : 'Demo only. No real transaction is sent.';
+    $('scen-note').textContent = s.live ? 'Read-only. Data comes straight from the Robinhood Chain explorer.' : s.sim ? 'Runs the request against the live chain in a sandbox. Nothing is signed or sent.' : 'Example scenario. Nothing is sent.';
     setLabels(s.sim ? 'sim' : !!s.live);
     if (s.live) { renderReal(); return; }
     if (s.sim) { renderSim(); return; }
@@ -391,7 +391,7 @@
 
   function decide(yes) {
     var D = $('r-done'); D.hidden = false; $('r-acts').hidden = true;
-    D.className = 'verdict ' + (yes ? 'ok' : 'bad'); D.textContent = yes ? '✓ Signed · confirmed · logged (demo)' : '✕ Rejected · nothing was sent';
+    D.className = 'verdict ' + (yes ? 'ok' : 'bad'); D.textContent = yes ? '✓ Approved in this example · nothing was sent' : '✕ Rejected · nothing was sent';
     var again = el('button', { type: 'button', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Replay');
     again.addEventListener('click', renderScen); D.appendChild(again);
   }

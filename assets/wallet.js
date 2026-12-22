@@ -356,6 +356,11 @@
     });
   }
   render({});
+  // "Check your wallet" buttons: land on the box ready to type (desktop; phones skip the keyboard pop)
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  Array.prototype.forEach.call(doc.querySelectorAll('a[href="#check"]'), function (a) {
+    a.addEventListener('click', function () { if (fine) setTimeout(function () { input.focus({ preventScroll: true }); }, 450); });
+  });
   try {
     var q = new URLSearchParams(location.search).get('wallet');
     if (q) { input.value = q; check(q); }
