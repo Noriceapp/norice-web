@@ -1,6 +1,6 @@
 # Norice website
 
-Landing page for **Norice**: AI agents for Bitcoin, Ethereum, Robinhood Chain and other chains that simulate every transaction and wait for your signature.
+Landing page for **Norice**: AI agents on Robinhood Chain that simulate every transaction and wait for your signature.
 
 Plain HTML, CSS and JavaScript. No framework, no build step.
 
@@ -53,5 +53,5 @@ Search the files for `[` to find every placeholder:
 
 ## Notes
 
-- Not affiliated with any chain, exchange or wallet provider.
+- Not affiliated with or endorsed by Robinhood.
 - $NORICE is described as an optional utility coin for fee discounts. Get legal advice before selling or distributing it.
