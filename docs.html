@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Norice</title>
+<meta name="description" content="Norice documentation: quickstart, the Gate, allowances, policy reference, MCP and contracts.">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Docs · Norice">
+<meta property="og:image" content="https://[your-domain]/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="site-nav wrap" aria-label="Main">
+<a href="/" class="brand"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#FFB347" stroke-width="2"><path d="M3 23V9l10-6 10 6v14"/><path d="M9 23v-8h8v8"/></svg>NORICE</a>
+<div class="nav-links"><a href="/docs.html">DOCS</a><a href="/terms.html">TERMS</a><a href="/privacy.html">PRIVACY</a></div>
+<a href="/#list" class="btn btn-outline-amber btn-sm">GET EARLY ACCESS →</a>
+</nav>
+</header>
+<div class="docs-layout">
+<aside class="docs-side" aria-label="Docs sections">
+<span class="footer-label">GET STARTED</span>
+<a href="#intro">Introduction</a>
+<a href="#quickstart">Quickstart</a>
+<span class="footer-label">CONCEPTS</span>
+<a href="#gate">The Gate</a>
+<a href="#allowances">Allowances</a>
+<a href="#policy">Policy reference</a>
+<span class="footer-label">BUILD</span>
+<a href="#mcp">MCP server</a>
+<a href="#security">Security model</a>
+<a href="#contracts">Contracts</a>
+</aside>
+<main class="docs-main">
+
+<section id="intro">
+<h1>Norice documentation</h1>
+<p>Norice lets AI agents plan and prepare transactions on Robinhood Chain while your key stays in your wallet. Agents propose; an independent simulator checks; you sign — or let small moves run inside an allowance you control.</p>
+<div class="draft-note">Preview docs. APIs and names may change before mainnet. [UPDATE WHEN STABLE]</div>
+</section>
+
+<section id="quickstart">
+<h2>Quickstart</h2>
+<p>Install the SDK, write a policy, and run your first agent on Robinhood Chain mainnet.</p>
+<div class="code">npm install @norice/sdk
+
+import { Norice } from "@norice/sdk";
+
+const norice = new Norice({ apiKey: process.env.NORICE_KEY, network: "mainnet" });
+
+const plan = await norice.plan({
+  model: "hermes-405b",
+  goal: "rebalance to 60% ETH / 40% USDC",
+  policy: "./policy.json",
+});
+
+const receipt = await plan.simulate();   // plain-English receipt
+console.log(receipt.summary);
+
+await wallet.sign(plan.tx);              // the user's wallet signs</div>
+</section>
+
+<section id="gate">
+<h2>The Gate</h2>
+<p>Every agent request goes through four stages. Only the last one can move funds.</p>
+<ol>
+<li><b>Plan</b> — the model turns a goal into steps, filtered by your policy before anything is built.</li>
+<li><b>Read</b> — read-only chain calls: balances, oracle prices, pool state.</li>
+<li><b>Simulate</b> — deterministic code replays the exact transaction and produces the receipt. It never trusts the model's own claims.</li>
+<li><b>Sign</b> — the transaction goes to the user's wallet, or executes under an allowance if it fits every limit.</li>
+</ol>
+</section>
+
+<section id="allowances">
+<h2>Allowances</h2>
+<p>An allowance is a scoped session key held by the user's smart wallet. It can only sign transactions that pass the onchain policy: under the daily cap, to allowlisted contracts, before it expires. It can never transfer ownership, change the policy, or raise its own limits. One call to the kill switch revokes every allowance at once.</p>
+</section>
+
+<section id="policy">
+<h2>Policy reference</h2>
+<div>
+<div class="box table-scroll"><table class="t" style="min-width:560px">
+<thead><tr>
+<th scope="col" class="m">KEY</th>
+<th scope="col" class="m">TYPE</th>
+<th scope="col" class="m">MEANING</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" class="m">mode</th><td class="m">enum</td><td>ask_every_time or allowance</td></tr>
+<tr><th scope="row" class="m">auto_sign_under_usd</th><td class="m">number</td><td>Daily total an allowance may spend alone</td></tr>
+<tr><th scope="row" class="m">allowance_expires</th><td class="m">duration</td><td>When the session key stops working, e.g. "7d"</td></tr>
+<tr><th scope="row" class="m">protocol_allowlist</th><td class="m">address[]</td><td>The only contracts agents may call</td></tr>
+<tr><th scope="row" class="m">min_token_age_days</th><td class="m">number</td><td>Skip tokens deployed more recently than this</td></tr>
+<tr><th scope="row" class="m">max_slippage_pct</th><td class="m">number</td><td>Worst-case slippage any route may have</td></tr>
+<tr><th scope="row" class="m">quiet_hours</th><td class="m">[start, end]</td><td>No actions in this window, user's time zone</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<section id="mcp">
+<h2>MCP server</h2>
+<p>Any MCP-compatible agent can use Norice's tools. By design there is no signing tool: <span class="m">request_sig</span> only sends a request to the user's wallet.</p>
+<div class="code">{ "mcpServers": { "norice": { "url": "https://mcp.[your-domain]" } } }
+
+tools:  read_chain · plan · simulate · request_sig · get_policy</div>
+</section>
+
+<section id="security">
+<h2>Security model</h2>
+<ul>
+<li>Keys: the user's key never leaves their wallet. Norice servers hold no keys that can move user funds.</li>
+<li>Prompt injection: token names, onchain data and web content are treated as untrusted. The policy and simulator — not the model — decide what is allowed.</li>
+<li>Limits live onchain: even if Norice's servers were compromised, an allowance cannot exceed the policy stored in the user's smart wallet.</li>
+<li>Audit and bounty: see [AUDIT REPORT LINK] and [BUG BOUNTY LINK].</li>
+</ul>
+</section>
+
+<section id="contracts">
+<h2>Contracts</h2>
+<div class="code">
+<span>$NORICE        [0x…]   mainnet</span>
+<span>PolicyWallet   [0x…]   mainnet</span>
+<span>SessionKeys    [0x…]   mainnet</span>
+<span>KillSwitch     [0x…]   mainnet</span>
+</div>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><span class="footer-label">NORICE</span><a href="/">Home</a><a href="/docs.html">Docs</a></div>
+<div><span class="footer-label">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:[CONTACT EMAIL]">Contact</a></div>
+<p class="footer-legal">© 2026 Norice · [YOUR COMPANY]. Software, not a broker or adviser; nothing here is financial advice. Not affiliated with or endorsed by Robinhood.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norice: every model, one gate, your call</title>
+<meta name="description" content="Chat with hosted AI models, run open ones on your own machine, and let agents work on Robinhood Chain. Anything that moves money waits for your signature.">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://[your-domain]/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norice">
+<meta property="og:title" content="Norice: every model, one gate, your call">
+<meta property="og:description" content="AI agents on Robinhood Chain that simulate first and wait for your signature.">
+<meta property="og:image" content="https://[your-domain]/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://[your-domain]/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+<nav class="site-nav wrap" aria-label="Main">
+<a href="#top" class="brand"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#FFB347" stroke-width="2"><path d="M3 23V9l10-6 10 6v14"/><path d="M9 23v-8h8v8"/></svg>NORICE</a>
+<div class="nav-links">
+<a href="#roster">ROSTER</a><a href="#talk">TALK</a><a href="#cellar">CELLAR</a><a href="#gate">THE GATE</a><a href="#key">DEVELOPERS</a><a href="#pay">PRICING</a>
+</div>
+<a href="#list" class="btn btn-outline-amber btn-sm">GET EARLY ACCESS →</a>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section id="top" class="wrap" style="padding-top:72px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<div class="eyebrow">ANY MODEL · ON ROBINHOOD CHAIN · YOUR SIGNATURE</div>
+<h1 style="margin:0;font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.035em">Every model.<br>One gate.<br><span style="color:var(--amber)">Your call.</span></h1>
+<p style="margin:0;font-size:19px;color:var(--muted);max-width:520px">Chat with hosted models, run open ones on your own machine, and let agents work onchain through one key. Anything that moves money stops at the gate until you sign.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#talk" class="btn btn-solid">START CHATTING →</a>
+<a href="#roster" class="btn">BROWSE THE ROSTER</a>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+<svg viewBox="0 0 420 380" width="100%" style="max-width:460px" aria-hidden="true">
+<defs>
+<pattern id="dth1" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="1.4" fill="#FFB347"/></pattern>
+<pattern id="dth2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="0.8" fill="#FFB347"/></pattern>
+<pattern id="dth3" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="0.45" fill="#8A6A3F"/></pattern>
+</defs>
+<rect width="420" height="380" fill="url(#dth3)"/>
+<path d="M70 380V170C70 92 134 40 210 40S350 92 350 170V380Z" fill="url(#dth2)"/>
+<path d="M120 380V190C120 136 160 100 210 100S300 136 300 190V380Z" fill="url(#dth1)"/>
+<path d="M160 380V214C160 184 182 162 210 162S260 184 260 214V380Z" fill="#0B0A08"/>
+<rect x="196" y="300" width="28" height="80" fill="#FFB347"/>
+<path d="M0 380H420" stroke="#FFB347" stroke-width="2"/>
+</svg>
+</div>
+</section>
+
+<!-- STRIP -->
+<section class="band m" aria-label="Highlights">
+<div class="wrap" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:13px;letter-spacing:.08em;color:var(--muted)">
+<span>▣ ONE KEY, EVERY MODEL</span><span>▣ LOCAL MODELS, YOUR MACHINE</span><span>▣ EVERY TX SIMULATED</span><span>▣ $NORICE · COMING SOON</span>
+</div>
+</section>
+
+<!-- ROSTER -->
+<section id="roster" class="wrap" style="padding-top:96px;padding-bottom:48px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="max-width:640px;display:flex;flex-direction:column;gap:12px">
+<div class="eyebrow">01 / THE ROSTER</div>
+<h2 class="h2">Hosted models, lined up and priced in the open.</h2>
+<p class="lead">Pick by job, not by brand. Every model sits behind the same endpoint, so switching is one string.</p>
+</div>
+<div id="roster-filters" role="group" aria-label="Filter models" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<div class="box table-scroll">
+<table class="t" style="min-width:640px">
+<thead><tr>
+<th scope="col" style="width:30%">MODEL</th><th scope="col" style="width:22%">BEST FOR</th><th scope="col" style="width:16%">CONTEXT</th><th scope="col" style="width:16%">IN / OUT · 1M</th><th scope="col" style="width:16%;text-align:right">WHERE</th>
+</tr></thead>
+<tbody id="roster-body"></tbody>
+</table>
+</div>
+</section>
+
+<!-- TALK -->
+<section id="talk" class="wrap split" style="padding-top:72px;padding-bottom:48px">
+<div class="col-text">
+<div class="eyebrow">02 / TALK</div>
+<h2 class="h2">Ask about your wallet. Get a straight answer.</h2>
+<p class="lead">Chat knows the chain and your rules. Switch models mid-thread. [N] free messages, no wallet needed.</p>
+<ul class="ticks"><li>→ READS YOUR WALLET, NEVER HOLDS IT</li><li>→ EXPLAINS ANY TRANSACTION IN PLAIN WORDS</li><li>→ HANDS ACTIONS TO THE GATE, NOT YOUR KEY</li></ul>
+</div>
+<div class="col-demo box">
+<div class="box-head"><span>NORICE://CHAT</span><span>GUEST · [N] MESSAGES LEFT</span></div>
+<div id="chat-models" role="group" aria-label="Choose a model" style="padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px"></div>
+<div style="padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:220px" aria-live="polite">
+<div id="chat-q" style="align-self:flex-end;max-width:85%;background:#2A2219;padding:12px 14px;font-size:15px"></div>
+<div style="max-width:92%;border-left:2px solid var(--amber);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px">
+<span id="chat-tag" class="m" style="font-size:11px;color:var(--quiet);letter-spacing:.08em"></span>
+<span style="font-size:15px"><span id="chat-a"></span><span class="cur" aria-hidden="true">▌</span></span>
+</div>
+</div>
+<div id="chat-chips" role="group" aria-label="Try a prompt" style="padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+</section>
+
+<!-- CELLAR -->
+<section id="cellar" class="wrap split" style="padding-top:72px;padding-bottom:48px">
+<div class="col-text">
+<div class="eyebrow">03 / THE CELLAR</div>
+<h2 class="h2">Open models that live on your machine.</h2>
+<p class="lead">Tell us your memory, we tell you what fits. Download once, run offline, keep your strategy to yourself.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px">
+<span class="m" style="font-size:12px;letter-spacing:.08em;color:var(--quiet)">YOUR MEMORY:</span>
+<div id="ram-pills" role="group" aria-label="Your memory" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<span id="fit-summary" class="m" style="font-size:13px;color:var(--amber)" aria-live="polite"></span>
+</div>
+<div class="col-demo" style="display:flex;flex-direction:column;gap:10px">
+<div id="cellar-list" style="display:flex;flex-direction:column;gap:10px"></div>
+<span class="m" style="font-size:11px;color:var(--faint);letter-spacing:.04em">Memory needs are approximate. `norice check` measures your machine exactly.</span>
+</div>
+</section>
+
+<!-- THE GATE -->
+<section id="gate" class="band" style="margin-top:48px">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div class="eyebrow">04 / THE GATE</div>
+<h2 class="h2">Models can talk. Only you can move money.</h2>
+<p class="lead">When an agent wants to act onchain, it simulates first and sends you a plain receipt. Sign, reject, or grant a small allowance that expires on its own. Your key never leaves your wallet.</p>
+<ul class="ticks"><li>→ WORST CASE SHOWN, NOT THE HOPEFUL ESTIMATE</li><li>→ YOUR RULES: CAPS, ALLOWLISTS, SLIPPAGE</li><li>→ KILL SWITCH: REVOKE EVERYTHING IN ONE TX</li></ul>
+<a href="/docs.html#gate" class="m" style="font-size:13px;letter-spacing:.08em">SEE HOW THE GATE WORKS →</a>
+</div>
+<div style="flex:1 1 420px;min-width:0;border:1px solid var(--amber);background:var(--panel)">
+<div class="box-head" style="color:var(--text);font-size:12px;letter-spacing:.1em"><span>SIGNATURE REQUEST</span><span style="color:var(--green)">LOW RISK</span></div>
+<div style="padding:18px;display:flex;flex-direction:column;gap:12px;font-size:15px">
+<div style="color:var(--muted)">“Sells 0.42 ETH for USDC to bring your wallet back to 60/40. Nothing else is touched.”</div>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--quiet)">YOU SEND</span><span class="m">0.42 ETH</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--quiet)">WORST CASE BACK</span><span class="m">[AMOUNT] USDC</span></div>
+<div class="m" style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--green)"><span>[✓] VERIFIED</span><span>[✓] ALLOWLISTED</span><span>[✓] NO NEW APPROVALS</span><span>[✓] UNDER CAP</span></div>
+<div id="gate-open" style="display:flex;gap:10px;padding-top:4px">
+<button type="button" id="gate-sign" class="btn btn-solid" style="flex:1;padding:13px">SIGN</button>
+<button type="button" id="gate-reject" class="btn" style="flex:1;padding:13px">REJECT</button>
+</div>
+<div id="gate-done" hidden style="display:flex;flex-wrap:wrap;gap:10px;align-items:center" aria-live="polite">
+<span id="gate-text" class="tag" style="padding:10px 12px;font-size:12px"></span>
+<button type="button" id="gate-reset" class="btn btn-sm" style="padding:8px 12px;font-size:12px">REPLAY</button>
+</div>
+<span class="m" style="font-size:11px;color:var(--faint)">Demo only. No real transaction is sent.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HAND IT OFF -->
+<section class="wrap split" style="padding-top:96px;padding-bottom:48px">
+<div class="col-text">
+<div class="eyebrow">05 / HAND IT OFF</div>
+<h2 class="h2">Give it to your agent, or run it yourself.</h2>
+<p class="lead">Agents reach the roster and the Gate over MCP. Your terminal reaches the cellar through the CLI. Neither one can sign for you.</p>
+</div>
+<div class="col-demo" style="border:1px solid var(--line);background:var(--panel-deep)">
+<div id="term-tabs" role="tablist" aria-label="Terminal examples" style="display:flex;border-bottom:1px dashed var(--line)"></div>
+<div id="term-body" role="tabpanel" class="m" style="padding:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;min-height:230px"></div>
+</div>
+</section>
+
+<!-- ONE KEY -->
+<section id="key" class="wrap split" style="padding-top:72px;padding-bottom:48px">
+<div class="col-text">
+<div class="eyebrow">06 / ONE KEY</div>
+<h2 class="h2">One endpoint. Swap the model string.</h2>
+<p class="lead">Chat-completions style, so your existing client works. Onchain actions come back as signature requests, never as signed transactions.</p>
+<a href="/docs.html" class="m" style="font-size:13px;letter-spacing:.08em">READ THE DOCS →</a>
+</div>
+<div class="col-demo" style="border:1px solid var(--line);background:var(--panel-deep)">
+<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)">
+<div id="lang-tabs" role="tablist" aria-label="Code language" style="display:flex"></div>
+<button type="button" id="copy-btn" class="m" style="padding:10px 16px;background:transparent;border:0;border-left:1px dashed var(--line);color:var(--amber);font-size:12px;letter-spacing:.08em">COPY</button>
+</div>
+<pre id="code" class="m" style="margin:0;padding:18px;font-size:13px;color:var(--text-2);white-space:pre-wrap;min-height:200px"></pre>
+</div>
+</section>
+
+<!-- PAY -->
+<section id="pay" class="wrap" style="padding-top:96px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px">
+<div style="max-width:680px;display:flex;flex-direction:column;gap:12px">
+<div class="eyebrow">07 / PAY AS YOU GO</div>
+<h2 class="h2">No subscription. Pay for what you use.</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div class="box" style="flex:1 1 280px;padding:26px;display:flex;flex-direction:column;gap:12px">
+<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--quiet)">GUEST</span>
+<span style="font-family:var(--display);font-size:34px;font-weight:700">Free</span>
+<span style="color:var(--muted);font-size:15px;flex-grow:1">[N] messages on the roster's fast models. No wallet, no signup.</span>
+<a href="#talk" class="btn" style="text-align:center;padding:12px">START CHATTING</a>
+</div>
+<div style="flex:1 1 280px;border:1px solid var(--amber);background:#17120B;padding:26px;display:flex;flex-direction:column;gap:12px">
+<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--amber)">WALLET</span>
+<span style="font-family:var(--display);font-size:34px;font-weight:700">Pay per use</span>
+<span style="color:var(--text-2);font-size:15px;flex-grow:1">Every model, the cellar, agents and the Gate. Top up credit in ETH or USDC; [FEE] per signed action.</span>
+<a href="#list" class="btn btn-solid" style="text-align:center;padding:12px">GET EARLY ACCESS</a>
+</div>
+<div class="box" style="flex:1 1 280px;padding:26px;display:flex;flex-direction:column;gap:12px">
+<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--quiet)">BUILDER</span>
+<span style="font-family:var(--display);font-size:34px;font-weight:700">Volume</span>
+<span style="color:var(--muted);font-size:15px;flex-grow:1">Put the Gate in your own dApp. Team policies, multi-signer approvals, volume pricing.</span>
+<a href="mailto:[CONTACT EMAIL]" class="btn" style="text-align:center;padding:12px">TALK TO US</a>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border:1px dashed var(--amber);padding:22px 26px;background:#120E08">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:720px">
+<span class="eyebrow" style="font-size:12px">$NORICE · COMING SOON</span>
+<span style="color:var(--text-2);font-size:15px">Optional. Pay fees in $NORICE or hold it to get [DISCOUNT]% off every signed action. Everything still works with ETH or USDC.</span>
+</div>
+<a href="#list" class="btn btn-outline-amber btn-sm">NOTIFY ME →</a>
+</div>
+</section>
+
+<!-- WAITLIST -->
+<section id="list" class="band">
+<div class="wrap" style="padding-top:112px;padding-bottom:112px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:var(--display);font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.035em">Nothing moves<br><span style="color:var(--amber)">without your hand.</span></h2>
+<p class="lead" style="font-size:18px;max-width:480px">We're opening Norice in waves. Leave your email and we'll write when your spot opens.</p>
+</div>
+<div class="box" style="flex:1 1 380px;min-width:0;padding:28px">
+<form id="waitlist" name="waitlist" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:14px">
+<input type="hidden" name="form-name" value="waitlist">
+<p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<span class="eyebrow" style="font-size:12px">GET EARLY ACCESS</span>
+<label for="wl-email" style="font-size:14px;color:var(--muted)">Email</label>
+<input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" style="padding:13px 14px;border:1px solid #4A3F33;background:var(--bg);color:var(--text);font:inherit">
+<label for="wl-wallet" style="font-size:14px;color:var(--muted)">Wallet address <span style="color:var(--faint)">(optional)</span></label>
+<input id="wl-wallet" name="wallet" type="text" autocomplete="off" placeholder="0x…" style="padding:13px 14px;border:1px solid #4A3F33;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px">
+<span id="wl-error" role="alert" style="color:var(--red);font-size:14px"></span>
+<button type="submit" class="btn btn-solid" style="padding:14px">JOIN THE WAITLIST</button>
+<span style="font-size:12px;color:var(--faint)">One email when your wave opens. See our <a href="/privacy.html">Privacy Policy</a>.</span>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><span class="footer-label">PRODUCT</span><a href="#roster">Roster</a><a href="#talk">Talk</a><a href="#cellar">Cellar</a><a href="#gate">The Gate</a></div>
+<div><span class="footer-label">BUILD</span><a href="/docs.html">Docs</a><a href="#key">API</a><a href="/docs.html#mcp">MCP</a><a href="#cellar">CLI</a></div>
+<div><span class="footer-label">FOLLOW</span><a href="https://x.com/[handle]">X / Twitter</a><a href="[DISCORD LINK]">Discord</a><a href="https://github.com/[YOUR-ORG]">GitHub</a></div>
+<div><span class="footer-label">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:[CONTACT EMAIL]">Contact</a></div>
+<p class="footer-legal">© 2026 Norice · [YOUR COMPANY]. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>
+</div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
