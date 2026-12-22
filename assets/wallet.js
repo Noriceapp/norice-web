@@ -195,6 +195,9 @@
     }
     if (s.partial) out.appendChild(el('p', { class: 'micro' }, 'Very busy wallet: only the most recent permissions were checked.'));
     var foot = el('div', { class: 'w-foot' });
+    var share = el('button', { type: 'button', class: 'btn btn-sm btn-blue' }, 'Share result');
+    share.addEventListener('click', function () { shareCard(s, bad, warn, share); });
+    foot.appendChild(share);
     var copy = el('button', { type: 'button', class: 'btn btn-sm' }, 'Copy link');
     copy.addEventListener('click', function () { copyLink(copy); });
     foot.appendChild(copy);
@@ -263,6 +266,60 @@
       note.textContent = e && e.code === 4001 ? 'Cancelled in your wallet. Nothing was sent.' : 'Your wallet didn’t complete the request. Nothing was sent.';
     }
   }
+
+  // a shareable picture of the result, drawn in the visitor's browser (no server)
+  function wrapText(ctx, text, max) {
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur); return lines;
+  }
+  async function drawCard(s, bad, warn) {
+    try { if (doc.fonts && doc.fonts.ready) await doc.fonts.ready; } catch (e) {}
+    var W = 1200, H = 630, c = doc.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var g = x.createRadialGradient(260, 200, 40, 260, 200, 900); g.addColorStop(0, '#16202F'); g.addColorStop(1, '#0B0D11');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(160,175,200,0.06)'; x.lineWidth = 1;
+    for (var i = 0; i < W; i += 48) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+    for (i = 0; i < H; i += 48) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
+    var path = doc.querySelector('#star path');
+    if (path && window.Path2D) {
+      var p2 = new Path2D(path.getAttribute('d'));
+      x.save(); x.translate(64, 56); x.scale(0.56, 0.56); x.fillStyle = '#5A7DB2'; x.fill(p2, 'evenodd'); x.restore();
+      x.save(); x.globalAlpha = 0.08; x.translate(820, 170); x.scale(5, 5); x.fillStyle = '#5A7DB2'; x.fill(p2, 'evenodd'); x.restore();
+    }
+    x.fillStyle = '#E9ECF1'; x.font = '700 34px Sora, Inter, sans-serif'; x.fillText('norice', 128, 94);
+    x.fillStyle = '#9DB2D3'; x.font = '600 20px "JetBrains Mono", monospace'; x.fillText('WALLET CHECK · ROBINHOOD CHAIN', 64, 168);
+    x.fillStyle = '#9BA2AE'; x.font = '400 24px "JetBrains Mono", monospace'; x.fillText(shortA(s.addr), 64, 208);
+    var head = !s.items.length ? 'No open token permissions.' : bad ? bad + ' risky permission' + (bad === 1 ? '' : 's') + ' still open.' : warn ? warn + ' permission' + (warn === 1 ? '' : 's') + ' worth a look.' : 'Open permissions look normal.';
+    x.fillStyle = '#E9ECF1'; x.font = '700 58px Sora, Inter, sans-serif';
+    wrapText(x, head, 1060).slice(0, 2).forEach(function (l, k) { x.fillText(l, 64, 290 + k * 68); });
+    var stats = [[String(s.items.length), 'open', '#E9ECF1'], [String(bad), 'risky', '#E0606F'], [String(warn), 'to review', '#FFC857']], sx = 64;
+    stats.forEach(function (st) {
+      x.fillStyle = st[2]; x.font = '700 64px Sora, Inter, sans-serif'; x.fillText(st[0], sx, 470);
+      var w = x.measureText(st[0]).width; x.fillStyle = '#9BA2AE'; x.font = '400 26px Inter, sans-serif'; x.fillText(st[1], sx + w + 12, 470);
+      sx += w + 12 + x.measureText(st[1]).width + 56;
+    });
+    x.fillStyle = '#4A6A9C'; x.fillRect(0, H - 92, W, 92);
+    x.fillStyle = '#FFFFFF'; x.font = '600 30px Inter, sans-serif'; x.fillText('Check yours free → norice.netlify.app', 64, H - 34);
+    return new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/png'); });
+  }
+  async function shareCard(s, bad, warn, btn) {
+    var url = location.href;
+    var text = !s.items.length ? 'My Robinhood Chain wallet has no open token permissions. Check yours free:' : 'My Robinhood Chain wallet has ' + s.items.length + ' open token permission' + (s.items.length === 1 ? '' : 's') + (bad ? ', ' + bad + ' risky' : '') + '. Check yours free:';
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Making image…';
+    try {
+      var blob = await drawCard(s, bad, warn);
+      var file = blob && window.File ? new File([blob], 'norice-wallet-check.png', { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: text + ' ' + url }); btn.textContent = old; btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.textContent = old; btn.disabled = false; return; } }
+      }
+      if (blob) { var a = doc.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'norice-wallet-check.png'; doc.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+      try { await navigator.clipboard.writeText(text + ' ' + url); btn.textContent = 'Image saved · text copied ✓'; } catch (e) { btn.textContent = 'Image saved ✓'; }
+    } catch (e) { btn.textContent = 'Couldn’t make the image'; }
+    setTimeout(function () { btn.textContent = old; btn.disabled = false; }, 2600);
+  }
+  window.noriceDrawCard = drawCard;
 
   function copyLink(btn) {
     var url = location.href;
