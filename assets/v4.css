@@ -382,3 +382,4 @@ html.menu-open{overflow:hidden}
 .tools a:hover{background:rgba(74,106,156,.1);color:var(--text)}
 .tools b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
 .tools a>span:last-child{color:var(--muted);font-size:14px}
+.w-linkbox{flex:1 1 100%;min-width:0;padding:9px 11px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:12px}

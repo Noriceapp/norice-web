@@ -321,11 +321,29 @@
   }
   window.noriceDrawCard = drawCard;
 
+  // copy the page link; no pop-up dialogs (some in-app browsers can't show them)
   function copyLink(btn) {
     var url = location.href;
     var done = function () { btn.textContent = 'Link copied ✓'; setTimeout(function () { btn.textContent = 'Copy link'; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
-    else prompt('Copy this link', url);
+    function showBox() {
+      var box = btn.parentNode.querySelector('.w-linkbox');
+      if (!box) { box = el('input', { class: 'w-linkbox m', readonly: '', 'aria-label': 'Link to this result' }); btn.parentNode.appendChild(box); }
+      box.value = url; box.focus(); box.select();
+      btn.textContent = 'Copy the link below';
+      setTimeout(function () { btn.textContent = 'Copy link'; }, 2600);
+    }
+    function fallback() {
+      var t = doc.createElement('textarea'), ok = false;
+      t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '0'; t.style.opacity = '0';
+      doc.body.appendChild(t); t.select();
+      try { ok = doc.execCommand('copy'); } catch (e) {}
+      t.remove();
+      if (ok) done(); else showBox();
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
   }
   window.noriceCopyLink = copyLink;
 
