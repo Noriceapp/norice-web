@@ -75,11 +75,11 @@
     if (busy) return; busy = true;
     var a = src[Math.floor(Math.random() * 3)], b = dst[Math.floor(Math.random() * 3)], s = swaps[Math.floor(Math.random() * 3)];
     lit([a.id], true);
-    travel(a, C, '#7FB0FF', 700, function () {
+    travel(a, C, '#9DB2D3', 700, function () {
       flash('ok'); lit([a.id], false); lit([b.id], true);
-      travel(C, b, '#3DDC97', 700, function () {
+      travel(C, b, '#5CC79A', 700, function () {
         lit([b.id], false); stats.ok++; render(); busy = false;
-        toast('#3DDC97', 'Signed by you · ' + s[0], s[1]);
+        toast('#5CC79A', 'Signed by you · ' + s[0], s[1]);
       });
     });
   }
@@ -87,10 +87,10 @@
     if (busy) return; busy = true;
     var s = drains[Math.floor(Math.random() * 3)];
     lit([bad.id], true);
-    travel(bad, C, '#FF4D6A', 800, function () {
-      flash('bad'); burst('#FF4D6A'); lit([bad.id], false);
+    travel(bad, C, '#E0606F', 800, function () {
+      flash('bad'); burst('#E0606F'); lit([bad.id], false);
       stats.bad++; stats.kept += 1200 + Math.floor(Math.random() * 8000); render(); busy = false;
-      toast('#FF4D6A', 'Blocked · ' + s[0], s[1]);
+      toast('#E0606F', 'Blocked · ' + s[0], s[1]);
     });
   }
   function render() { $('c-ok').textContent = stats.ok; $('c-bad').textContent = stats.bad; $('c-kept').textContent = '$' + stats.kept.toLocaleString('en-US'); }
