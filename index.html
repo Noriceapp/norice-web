@@ -3,248 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Norice: every model, one gate, your call</title>
-<meta name="description" content="Chat with hosted AI models, run open ones on your own machine, and let agents work on Robinhood Chain. Anything that moves money waits for your signature.">
-<meta name="theme-color" content="#0B0A08">
+<title>Norice: agents act, you sign</title>
+<meta name="description" content="AI agents for Robinhood Chain that simulate every move first and wait for your signature. Non-custodial. No seed phrase, ever.">
+<meta name="theme-color" content="#04060C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://[your-domain]/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norice">
-<meta property="og:title" content="Norice: every model, one gate, your call">
+<meta property="og:title" content="Norice: agents act, you sign">
 <meta property="og:description" content="AI agents on Robinhood Chain that simulate first and wait for your signature.">
-<meta property="og:image" content="https://[your-domain]/og-image.png">
+<meta property="og:image" content="https://norice.netlify.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://[your-domain]/og-image.png">
+<meta name="twitter:image" content="https://norice.netlify.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/v4.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M61.9 77.3L64 82.0L78.3 89.6ZM38.1 77.3L21.7 89.6L36 82.0ZM59.3 77.0L50.9 84.4L50.9 99.9ZM40.7 76.9L48.8 99.9L49.1 99.9L49.1 84.4ZM75.7 63.4L87.9 79.9L80.3 65.5ZM72.7 63.4L72.7 74.4L62 74.5L88.7 90.4ZM27.3 63.4L11.3 90.4L38 74.5L27.3 74.4ZM24.3 63.4L19.6 65.6L12 80.1ZM49.4 56.1L41.1 74.4L50 82.3L58.9 74.3L50.6 56.1L50.6 69.4L49.4 68.8ZM52.9 55.5L61.2 73.2L70.8 73.2ZM47.1 55.5L29.2 73.2L38.7 73.2ZM53.8 54.7L71.5 72.4L71.5 62.8ZM46.2 54.7L28.6 62.7L28.5 72.4ZM75.1 60.9L98.8 52.7L82.4 52.7ZM1.2 52.7L24.8 60.9L17.5 52.7ZM80.3 51.8L72.5 43.1L54.4 51.2L67.7 51.2L67.1 52.4L54.4 52.4L72.6 60.5ZM19.6 51.8L27.4 60.5L45.6 52.4L32.3 52.4L32.9 51.2L45.6 51.2L27.5 43.1ZM75.1 42.7L82.4 50.9L98.9 50.9ZM24.9 42.7L1.1 50.9L17.5 50.9ZM71.5 31.3L53.7 49.0L71.5 40.8ZM28.5 31.2L28.5 40.8L46.2 49.0ZM70.8 30.4L61.2 30.4L52.9 48.2ZM29.2 30.4L47 48.1L38.8 30.5ZM88 23.6L75.8 40.2L80.4 38.1ZM12 23.6L19.6 38.1L24.2 40.2ZM50 21.3L41 29.3L49.4 47.6L49.4 34.2L50.6 34.9L50.6 47.6L58.9 29.2ZM78.3 14.1L63.9 21.7L61.9 26.3ZM21.7 14.1L38.1 26.2L36.1 21.7ZM88.6 13.2L62 29.2L72.7 29.2L72.7 40.2ZM11.3 13.2L27.3 40.1L27.3 29.2L38 29.2ZM50.9 3.0L50.9 19.2L59.3 26.7ZM49.1 3.0L40.7 26.7L49.1 19.2Z"/></symbol></svg>
+<div class="sky"></div>
 
-<header class="site-header">
-<nav class="site-nav wrap" aria-label="Main">
-<a href="#top" class="brand"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#FFB347" stroke-width="2"><path d="M3 23V9l10-6 10 6v14"/><path d="M9 23v-8h8v8"/></svg>NORICE</a>
-<div class="nav-links">
-<a href="#roster">ROSTER</a><a href="#talk">TALK</a><a href="#cellar">CELLAR</a><a href="#gate">THE GATE</a><a href="#key">DEVELOPERS</a><a href="#pay">PRICING</a><a href="#trust">TRUST</a>
+<div class="ticker"><b>$NORICE</b> · contract not deployed yet · the only official address will be posted on this site</div>
+
+<header class="nav">
+<div class="wrap">
+<a href="#top" class="brand" aria-label="Norice home"><svg fill="#3D7BFF" aria-hidden="true"><use href="#star"/></svg>norice</a>
+<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#rules">Guardrails</a><a href="#models">Models</a><a href="#trust">Trust</a><a href="#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
+<a href="#list" class="btn btn-blue btn-sm">Join waitlist</a>
 </div>
-<a href="#list" class="btn btn-outline-amber btn-sm">GET EARLY ACCESS →</a>
-</nav>
 </header>
 
-<main>
+<main id="top">
 
 <!-- HERO -->
-<section id="top" class="wrap" style="padding-top:72px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px">
-<div class="eyebrow">ANY MODEL · ON ROBINHOOD CHAIN · YOUR SIGNATURE</div>
-<h1 style="margin:0;font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.035em">Every model.<br>One gate.<br><span style="color:var(--amber)">Your call.</span></h1>
-<p style="margin:0;font-size:19px;color:var(--muted);max-width:520px">Chat with hosted models, run open ones on your own machine, and let agents work onchain through one key. Anything that moves money stops at the gate until you sign.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#talk" class="btn btn-solid">START CHATTING →</a>
-<a href="#roster" class="btn">BROWSE THE ROSTER</a>
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<a href="#list" class="pill" style="align-self:flex-start"><span class="tag">EARLY ACCESS</span>Agents on Robinhood Chain, with a human on the trigger →</a>
+<h1 class="h1">Agents act.<br><span class="dim">You</span> <span class="mark">sign</span><span class="dim">.</span></h1>
+<p class="lead">Norice gives your AI agents one door onto Robinhood Chain. Every move is simulated first and shown to you as a plain receipt. Nothing leaves your wallet until you say so.</p>
+<div class="ctas"><a href="#list" class="btn btn-blue">Join the waitlist →</a><a href="#how" class="btn">See how a send works</a></div>
+<span class="micro">Non-custodial · no seed phrase, ever · built for Robinhood Chain</span>
 </div>
-</div>
-<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
-<svg viewBox="0 0 420 380" width="100%" style="max-width:460px" aria-hidden="true">
-<defs>
-<pattern id="dth1" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="1.4" fill="#FFB347"/></pattern>
-<pattern id="dth2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="0.8" fill="#FFB347"/></pattern>
-<pattern id="dth3" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B0A08"/><circle cx="3" cy="3" r="0.45" fill="#8A6A3F"/></pattern>
-</defs>
-<rect width="420" height="380" fill="url(#dth3)"/>
-<path d="M70 380V170C70 92 134 40 210 40S350 92 350 170V380Z" fill="url(#dth2)"/>
-<path d="M120 380V190C120 136 160 100 210 100S300 136 300 190V380Z" fill="url(#dth1)"/>
-<path d="M160 380V214C160 184 182 162 210 162S260 184 260 214V380Z" fill="#0B0A08"/>
-<rect x="196" y="300" width="28" height="80" fill="#FFB347"/>
-<path d="M0 380H420" stroke="#FFB347" stroke-width="2"/>
+
+<div class="stage" aria-label="Interactive demo: agent requests pass through the Norice gate">
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot" id="toast-dot"></span><div><span id="toast-t"></span><small id="toast-s"></small></div></div>
+<svg class="net" id="net" viewBox="0 0 520 400" role="img" aria-label="Agents on the left, venues on the right, the Norice star in the middle checks every request">
+<g id="wires"></g>
+<circle class="halo" cx="260" cy="200" r="78"/>
+<circle class="halo" cx="260" cy="200" r="104" stroke-dasharray="2 6"/>
+<g class="core" id="core"><g class="spin"><use href="#star" x="200" y="140" width="120" height="120" fill="#2E6BFF"/></g></g>
+<g id="nodes"></g>
+<g id="dots"></g>
 </svg>
+<div class="stage-bar">
+<button type="button" class="btn btn-sm btn-blue" id="run-swap">⚡ Send a swap</button>
+<button type="button" class="btn btn-sm btn-bad" id="run-drain">⛨ Try a drain</button>
+<div class="counts" aria-live="polite"><span>signed <b id="c-ok">0</b></span><span>blocked <b id="c-bad">0</b></span><span>kept <b id="c-kept">$0</b></span></div>
+</div>
+</div>
+</div>
+
+<div class="marquee" aria-label="Works with">
+<p>Plug in the models you like and the places your agent already trades</p>
+<div class="track" id="track"></div>
 </div>
 </section>
 
-<!-- STRIP -->
-<section class="band m" aria-label="Highlights">
-<div class="wrap" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:13px;letter-spacing:.08em;color:var(--muted)">
-<span>▣ ONE KEY, EVERY MODEL</span><span>▣ LOCAL MODELS, YOUR MACHINE</span><span>▣ EVERY TX SIMULATED</span><span>▣ $NORICE · COMING SOON</span>
+<!-- HOW -->
+<section id="how" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">How a send works</div>
+<h2 class="h2">Four steps. <span class="dim">Only the last one moves money.</span></h2>
+<p class="lead">Click a step to see what Norice does there. The model plans, but code checks, and you decide.</p>
+</div>
+<div class="steps" id="steps" role="group" aria-label="Steps"></div>
+<div class="panel" style="margin-top:14px">
+<div class="ph"><span id="term-title">norice://send</span><span class="live">running</span></div>
+<div class="term" id="term"></div>
+</div>
 </div>
 </section>
 
-<!-- ROSTER -->
-<section id="roster" class="wrap" style="padding-top:96px;padding-bottom:48px;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-<div style="max-width:640px;display:flex;flex-direction:column;gap:12px">
-<div class="eyebrow">01 / THE ROSTER</div>
-<h2 class="h2">Hosted models, lined up and priced in the open.</h2>
-<p class="lead">Pick by job, not by brand. Every model sits behind the same endpoint, so switching is one string.</p>
+<!-- RECEIPT -->
+<section class="sec">
+<div class="wrap split">
+<div class="sec-head" style="margin-bottom:0">
+<div class="eyebrow">The receipt</div>
+<h2 class="h2">Read it like a bill. <span class="dim">Not like bytecode.</span></h2>
+<p class="lead">Before anything is signed, you see what leaves, what comes back in the worst case, who is on the other side and which rules it passed. Pick a scenario.</p>
+<div class="seg" id="scen" role="group" aria-label="Scenario"></div>
+<span class="micro">Demo only. No real transaction is sent.</span>
 </div>
-<div id="roster-filters" role="group" aria-label="Filter models" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div class="panel">
+<div class="ph"><span>Signature request</span><span id="r-risk"></span></div>
+<div class="rcpt">
+<div class="say" id="r-say"></div>
+<div>
+<div class="row"><span>You send</span><span class="m" id="r-send"></span></div>
+<div class="row"><span>Worst case back</span><span class="m" id="r-back"></span></div>
+<div class="row"><span>Other side</span><span class="m" id="r-who"></span></div>
+<div class="row"><span>Approval</span><span class="m" id="r-appr"></span></div>
 </div>
-<div class="box table-scroll">
-<table class="t" style="min-width:640px">
-<thead><tr>
-<th scope="col" style="width:30%">MODEL</th><th scope="col" style="width:22%">BEST FOR</th><th scope="col" style="width:16%">CONTEXT</th><th scope="col" style="width:16%">IN / OUT · 1M</th><th scope="col" style="width:16%;text-align:right">WHERE</th>
-</tr></thead>
-<tbody id="roster-body"></tbody>
-</table>
-</div>
-</section>
-
-<!-- TALK -->
-<section id="talk" class="wrap split" style="padding-top:72px;padding-bottom:48px">
-<div class="col-text">
-<div class="eyebrow">02 / TALK</div>
-<h2 class="h2">Ask about your wallet. Get a straight answer.</h2>
-<p class="lead">Chat knows the chain and your rules. Switch models mid-thread. [N] free messages, no wallet needed.</p>
-<ul class="ticks"><li>→ READS YOUR WALLET, NEVER HOLDS IT</li><li>→ EXPLAINS ANY TRANSACTION IN PLAIN WORDS</li><li>→ HANDS ACTIONS TO THE GATE, NOT YOUR KEY</li></ul>
-</div>
-<div class="col-demo box">
-<div class="box-head"><span>NORICE://CHAT</span><span>GUEST · [N] MESSAGES LEFT</span></div>
-<div id="chat-models" role="group" aria-label="Choose a model" style="padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px"></div>
-<div style="padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:220px" aria-live="polite">
-<div id="chat-q" style="align-self:flex-end;max-width:85%;background:#2A2219;padding:12px 14px;font-size:15px"></div>
-<div style="max-width:92%;border-left:2px solid var(--amber);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px">
-<span id="chat-tag" class="m" style="font-size:11px;color:var(--quiet);letter-spacing:.08em"></span>
-<span style="font-size:15px"><span id="chat-a"></span><span class="cur" aria-hidden="true">▌</span></span>
-</div>
-</div>
-<div id="chat-chips" role="group" aria-label="Try a prompt" style="padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:8px"></div>
-</div>
-</section>
-
-<!-- CELLAR -->
-<section id="cellar" class="wrap split" style="padding-top:72px;padding-bottom:48px">
-<div class="col-text">
-<div class="eyebrow">03 / THE CELLAR</div>
-<h2 class="h2">Open models that live on your machine.</h2>
-<p class="lead">Tell us your memory, we tell you what fits. Download once, run offline, keep your strategy to yourself.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px">
-<span class="m" style="font-size:12px;letter-spacing:.08em;color:var(--quiet)">YOUR MEMORY:</span>
-<div id="ram-pills" role="group" aria-label="Your memory" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-</div>
-<span id="fit-summary" class="m" style="font-size:13px;color:var(--amber)" aria-live="polite"></span>
-</div>
-<div class="col-demo" style="display:flex;flex-direction:column;gap:10px">
-<div id="cellar-list" style="display:flex;flex-direction:column;gap:10px"></div>
-<span class="m" style="font-size:11px;color:var(--faint);letter-spacing:.04em">Memory needs are approximate. `norice check` measures your machine exactly.</span>
-</div>
-</section>
-
-<!-- THE GATE -->
-<section id="gate" class="band" style="margin-top:48px">
-<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div class="eyebrow">04 / THE GATE</div>
-<h2 class="h2">Models can talk. Only you can move money.</h2>
-<p class="lead">When an agent wants to act onchain, it simulates first and sends you a plain receipt. Sign, reject, or grant a small allowance that expires on its own. Your key never leaves your wallet.</p>
-<ul class="ticks"><li>→ WORST CASE SHOWN, NOT THE HOPEFUL ESTIMATE</li><li>→ YOUR RULES: CAPS, ALLOWLISTS, SLIPPAGE</li><li>→ KILL SWITCH: REVOKE EVERYTHING IN ONE TX</li></ul>
-<a href="/docs.html#gate" class="m" style="font-size:13px;letter-spacing:.08em">SEE HOW THE GATE WORKS →</a>
-</div>
-<div style="flex:1 1 420px;min-width:0;border:1px solid var(--amber);background:var(--panel)">
-<div class="box-head" style="color:var(--text);font-size:12px;letter-spacing:.1em"><span>SIGNATURE REQUEST</span><span style="color:var(--green)">LOW RISK</span></div>
-<div style="padding:18px;display:flex;flex-direction:column;gap:12px;font-size:15px">
-<div style="color:var(--muted)">“Sells 0.42 ETH for USDC to bring your wallet back to 60/40. Nothing else is touched.”</div>
-<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--quiet)">YOU SEND</span><span class="m">0.42 ETH</span></div>
-<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--quiet)">WORST CASE BACK</span><span class="m">[AMOUNT] USDC</span></div>
-<div class="m" style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--green)"><span>[✓] VERIFIED</span><span>[✓] ALLOWLISTED</span><span>[✓] NO NEW APPROVALS</span><span>[✓] UNDER CAP</span></div>
-<div id="gate-open" style="display:flex;gap:10px;padding-top:4px">
-<button type="button" id="gate-sign" class="btn btn-solid" style="flex:1;padding:13px">SIGN</button>
-<button type="button" id="gate-reject" class="btn" style="flex:1;padding:13px">REJECT</button>
-</div>
-<div id="gate-done" hidden style="display:flex;flex-wrap:wrap;gap:10px;align-items:center" aria-live="polite">
-<span id="gate-text" class="tag" style="padding:10px 12px;font-size:12px"></span>
-<button type="button" id="gate-reset" class="btn btn-sm" style="padding:8px 12px;font-size:12px">REPLAY</button>
-</div>
-<span class="m" style="font-size:11px;color:var(--faint)">Demo only. No real transaction is sent.</span>
+<div class="flags" id="r-flags"></div>
+<div class="verdict" id="r-verdict"></div>
+<div class="acts" id="r-acts"><button type="button" class="btn btn-blue" id="r-sign">Sign</button><button type="button" class="btn" id="r-reject">Reject</button></div>
+<div class="verdict" id="r-done" hidden></div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- HAND IT OFF -->
-<section class="wrap split" style="padding-top:96px;padding-bottom:48px">
-<div class="col-text">
-<div class="eyebrow">05 / HAND IT OFF</div>
-<h2 class="h2">Give it to your agent, or run it yourself.</h2>
-<p class="lead">Agents reach the roster and the Gate over MCP. Your terminal reaches the cellar through the CLI. Neither one can sign for you.</p>
+<!-- RULES -->
+<section id="rules" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">Guardrail builder</div>
+<h2 class="h2">Write your rules once. <span class="dim">Watch them work.</span></h2>
+<p class="lead">Flip a rule and five real-looking agent requests are re-checked against it instantly. Your rules live onchain, so not even Norice can loosen them for you.</p>
 </div>
-<div class="col-demo" style="border:1px solid var(--line);background:var(--panel-deep)">
-<div id="term-tabs" role="tablist" aria-label="Terminal examples" style="display:flex;border-bottom:1px dashed var(--line)"></div>
-<div id="term-body" role="tabpanel" class="m" style="padding:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;min-height:230px"></div>
+<div class="split">
+<div class="rules" id="rule-list"></div>
+<div class="panel">
+<div class="ph"><span>policy.json</span><span id="rule-sum"></span></div>
+<pre class="json" id="json"></pre>
+<div class="scroll"><table class="tests"><tbody id="tests"></tbody></table></div>
 </div>
-</section>
-
-<!-- ONE KEY -->
-<section id="key" class="wrap split" style="padding-top:72px;padding-bottom:48px">
-<div class="col-text">
-<div class="eyebrow">06 / ONE KEY</div>
-<h2 class="h2">One endpoint. Swap the model string.</h2>
-<p class="lead">Chat-completions style, so your existing client works. Onchain actions come back as signature requests, never as signed transactions.</p>
-<a href="/docs.html" class="m" style="font-size:13px;letter-spacing:.08em">READ THE DOCS →</a>
 </div>
-<div class="col-demo" style="border:1px solid var(--line);background:var(--panel-deep)">
-<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)">
-<div id="lang-tabs" role="tablist" aria-label="Code language" style="display:flex"></div>
-<button type="button" id="copy-btn" class="m" style="padding:10px 16px;background:transparent;border:0;border-left:1px dashed var(--line);color:var(--amber);font-size:12px;letter-spacing:.08em">COPY</button>
-</div>
-<pre id="code" class="m" style="margin:0;padding:18px;font-size:13px;color:var(--text-2);white-space:pre-wrap;min-height:200px"></pre>
 </div>
 </section>
 
-<!-- PAY -->
-<section id="pay" class="wrap" style="padding-top:96px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px">
-<div style="max-width:680px;display:flex;flex-direction:column;gap:12px">
-<div class="eyebrow">07 / PAY AS YOU GO</div>
-<h2 class="h2">No subscription. Pay for what you use.</h2>
+<!-- MODELS -->
+<section id="models" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">Models</div>
+<h2 class="h2">Hosted or on your own machine. <span class="dim">Same door.</span></h2>
+<p class="lead">Pick a model by the job. Tell us your memory and we mark which ones can run locally, offline, with your strategy never leaving the laptop.</p>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
-<div class="box" style="flex:1 1 280px;padding:26px;display:flex;flex-direction:column;gap:12px">
-<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--quiet)">GUEST</span>
-<span style="font-family:var(--display);font-size:34px;font-weight:700">Free</span>
-<span style="color:var(--muted);font-size:15px;flex-grow:1">[N] messages on the roster's fast models. No wallet, no signup.</span>
-<a href="#talk" class="btn" style="text-align:center;padding:12px">START CHATTING</a>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:14px">
+<div class="seg" id="mfilter" role="group" aria-label="Filter models"></div>
+<div style="display:flex;align-items:center;gap:10px"><span class="micro">YOUR MEMORY</span><div class="seg" id="ram" role="group" aria-label="Your memory"></div></div>
 </div>
-<div style="flex:1 1 280px;border:1px solid var(--amber);background:#17120B;padding:26px;display:flex;flex-direction:column;gap:12px">
-<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--amber)">WALLET</span>
-<span style="font-family:var(--display);font-size:34px;font-weight:700">Pay per use</span>
-<span style="color:var(--text-2);font-size:15px;flex-grow:1">Every model, the cellar, agents and the Gate. Top up credit in ETH or USDC; [FEE] per signed action.</span>
-<a href="#list" class="btn btn-solid" style="text-align:center;padding:12px">GET EARLY ACCESS</a>
+<div class="panel scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">Context</th><th scope="col">Price · 1M tokens</th><th scope="col">Runs locally?</th></tr></thead><tbody id="mbody"></tbody></table></div>
+<p class="micro" style="margin-top:10px">Memory needs are approximate. Prices are set at launch.</p>
 </div>
-<div class="box" style="flex:1 1 280px;padding:26px;display:flex;flex-direction:column;gap:12px">
-<span class="m" style="font-size:12px;letter-spacing:.14em;color:var(--quiet)">BUILDER</span>
-<span style="font-family:var(--display);font-size:34px;font-weight:700">Volume</span>
-<span style="color:var(--muted);font-size:15px;flex-grow:1">Put the Gate in your own dApp. Team policies, multi-signer approvals, volume pricing.</span>
-<a href="mailto:[CONTACT EMAIL]" class="btn" style="text-align:center;padding:12px">TALK TO US</a>
+</section>
+
+<!-- DEVELOPERS -->
+<section id="dev" class="sec">
+<div class="wrap split">
+<div class="sec-head" style="margin-bottom:0">
+<div class="eyebrow">For builders</div>
+<h2 class="h2">One endpoint. <span class="dim">Swap the model string.</span></h2>
+<p class="lead">Chat-completions style, so your client already works. Agents connect over MCP. Onchain actions come back as signature requests, never as signed transactions.</p>
+<a href="/docs.html" class="micro" style="color:var(--sky)">READ THE DOCS →</a>
 </div>
+<div class="panel">
+<div class="tabs" role="tablist" id="ctabs"></div>
+<pre class="code" id="code"></pre>
 </div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border:1px dashed var(--amber);padding:22px 26px;background:#120E08">
-<div style="display:flex;flex-direction:column;gap:6px;max-width:720px">
-<span class="eyebrow" style="font-size:12px">$NORICE · COMING SOON</span>
-<span style="color:var(--text-2);font-size:15px">Optional. Pay fees in $NORICE or hold it to get [DISCOUNT]% off every signed action. Everything still works with ETH or USDC.</span>
-</div>
-<a href="#list" class="btn btn-outline-amber btn-sm">NOTIFY ME →</a>
 </div>
 </section>
 
 <!-- TRUST -->
-<section id="trust" class="wrap" style="padding-top:96px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px">
-<div style="max-width:680px;display:flex;flex-direction:column;gap:12px">
-<div class="eyebrow">08 / TRUST, NOT HYPE</div>
+<section id="trust" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">Trust, not hype</div>
 <h2 class="h2">What Norice will never do.</h2>
 <p class="lead">A product is defined by what it refuses to be. These are our lines, and the contracts enforce most of them.</p>
 </div>
-<div class="never-grid">
-<div class="box never"><span class="eyebrow" style="font-size:12px">NEVER HOLDS YOUR KEYS</span><p>Your key stays in your wallet. Norice servers hold nothing that can move your funds.</p></div>
-<div class="box never"><span class="eyebrow" style="font-size:12px">NEVER SIGNS FOR YOU</span><p>Agents can only ask for a signature. Any allowance you grant is capped onchain and expires on its own.</p></div>
-<div class="box never"><span class="eyebrow" style="font-size:12px">NEVER ASKS FOR YOUR SEED PHRASE</span><p>Not in chat, not by email, not in Discord. Anyone who asks for it is not us.</p></div>
-<div class="box never"><span class="eyebrow" style="font-size:12px">NO HIDDEN APPROVALS</span><p>Every receipt lists new token approvals. Unlimited approvals are flagged before you sign.</p></div>
-<div class="box never"><span class="eyebrow" style="font-size:12px">NOT A BROKER OR ADVISER</span><p>Norice is software. It explains and simulates; the decision is always yours.</p></div>
-<div class="box never"><span class="eyebrow" style="font-size:12px">NO TOKEN REQUIRED</span><p>$NORICE is optional. Everything works with ETH or USDC.</p></div>
+<div class="grid3">
+<div class="card"><div class="ico">01</div><h3>Never holds your keys</h3><p>Your key stays in your wallet. Norice servers hold nothing that can move your funds.</p></div>
+<div class="card"><div class="ico">02</div><h3>Never signs for you</h3><p>Agents can only ask for a signature. Any allowance you grant is capped onchain and expires on its own.</p></div>
+<div class="card"><div class="ico">03</div><h3>Never asks for your seed phrase</h3><p>Not in chat, not by email, not in Discord. Anyone who asks for it is not us.</p></div>
+<div class="card"><div class="ico">04</div><h3>No hidden approvals</h3><p>Every receipt lists new token approvals. Unlimited approvals are flagged before you sign.</p></div>
+<div class="card"><div class="ico">05</div><h3>Not a broker or adviser</h3><p>Norice is software. It explains and simulates; the decision is always yours.</p></div>
+<div class="card"><div class="ico">06</div><h3>No token required</h3><p>$NORICE is optional. Everything works with ETH or USDC.</p></div>
 </div>
-<div class="box">
-<div class="box-head"><span>LAUNCH STATUS</span><span>UPDATED AS EACH STEP SHIPS</span></div>
-<ul class="status-list m">
+<div class="panel" style="margin-top:14px">
+<div class="ph"><span>Launch status</span><span>updated as each step ships</span></div>
+<ul class="status">
 <li class="done"><span>[✓]</span>$NORICE contract written: fixed 1,000,000,000 supply, no mint, no owner, no pause</li>
 <li class="done"><span>[✓]</span>Automated contract tests passing (9 of 9)</li>
 <li><span>[ ]</span>Deployed on Robinhood Chain mainnet. The address will be posted here.</li>
@@ -252,29 +195,64 @@
 <li><span>[ ]</span>Independent security audit</li>
 <li><span>[ ]</span>Public bug bounty</li>
 </ul>
-<p style="margin:0;padding:0 18px 18px;font-size:13px;color:var(--faint)">An empty box means that step is not done yet. We don't tick boxes early.</p>
+<p class="micro" style="margin:0;padding:0 18px 18px">An empty box means that step is not done yet. We don't tick boxes early.</p>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">Pricing</div>
+<h2 class="h2">No subscription. <span class="dim">Pay for what you use.</span></h2>
+</div>
+<div class="prices">
+<div class="price"><span class="t">GUEST</span><span class="big">Free</span><p>Try the chat on the fast models. No wallet, no signup.</p><a href="#list" class="btn" style="justify-content:center">Get early access</a></div>
+<div class="price hot"><span class="t">WALLET</span><span class="big">Pay per use</span><p>Every model, local models, agents and the gate. Top up in ETH or USDC; a small fee per signed action, shown before you sign.</p><a href="#list" class="btn btn-blue" style="justify-content:center">Join the waitlist</a></div>
+<div class="price"><span class="t">BUILDER</span><span class="big">Volume</span><p>Put the gate inside your own app. Team policies, multi-signer approvals, volume pricing.</p><a href="#list" class="btn" style="justify-content:center">Talk to us</a></div>
+</div>
+<div class="coin">
+<div><span class="eyebrow">$NORICE · coming soon</span><p>Optional. Pay fees in $NORICE or hold it for a discount on signed actions. Everything still works with ETH or USDC.</p></div>
+<a href="#list" class="btn btn-sm">Notify me →</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+<div class="wrap">
+<div class="sec-head"><div class="eyebrow">Questions</div><h2 class="h2">Straight answers.</h2></div>
+<div class="faq">
+<details><summary>Can a Norice agent take my funds?</summary><p>No. Agents can only prepare a transaction and ask your wallet to sign it. Small allowances you choose to grant are capped onchain, limited to contracts you allow, and expire on their own.</p></details>
+<details><summary>What if the AI makes a mistake?</summary><p>The model only plans. Deterministic code simulates the exact transaction on the live chain and checks it against your rules. If the result doesn't match what you asked for, it stops before reaching you.</p></details>
+<details><summary>Do I need the $NORICE coin?</summary><p>No. It is optional and only gives a fee discount. The contract is not deployed yet; when it is, the address will appear on this site first.</p></details>
+<details><summary>Which wallets work?</summary><p>Any wallet that can sign on Robinhood Chain. Smart-wallet allowances need a compatible smart account.</p></details>
+<details><summary>Is Norice affiliated with Robinhood?</summary><p>No. Norice is independent software built for Robinhood Chain. It is not affiliated with or endorsed by Robinhood.</p></details>
+</div>
 </div>
 </section>
 
 <!-- WAITLIST -->
-<section id="list" class="band">
-<div class="wrap" style="padding-top:112px;padding-bottom:112px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:var(--display);font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.035em">Nothing moves<br><span style="color:var(--amber)">without your hand.</span></h2>
-<p class="lead" style="font-size:18px;max-width:480px">We're opening Norice in waves. Leave your email and we'll write when your spot opens.</p>
+<section id="list" class="final">
+<svg class="bgstar" fill="#3D7BFF" aria-hidden="true" viewBox="0 0 100 100"><use href="#star"/></svg>
+<div class="wrap">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h2 class="h1" style="font-size:clamp(40px,5.6vw,72px)">Nothing moves<br><span class="dim">without your</span> <span class="mark">yes</span><span class="dim">.</span></h2>
+<p class="lead">We're opening Norice in waves. Leave your email and we'll write once, when your spot opens.</p>
 </div>
-<div class="box" style="flex:1 1 380px;min-width:0;padding:28px">
-<form id="waitlist" name="waitlist" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:14px">
+<div class="panel">
+<form id="waitlist" class="wl" name="waitlist" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="waitlist">
-<p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<span class="eyebrow" style="font-size:12px">GET EARLY ACCESS</span>
-<label for="wl-email" style="font-size:14px;color:var(--muted)">Email</label>
-<input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" style="padding:13px 14px;border:1px solid #4A3F33;background:var(--bg);color:var(--text);font:inherit">
-<label for="wl-wallet" style="font-size:14px;color:var(--muted)">Wallet address <span style="color:var(--faint)">(optional)</span></label>
-<input id="wl-wallet" name="wallet" type="text" autocomplete="off" placeholder="0x…" style="padding:13px 14px;border:1px solid #4A3F33;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px">
-<span id="wl-error" role="alert" style="color:var(--red);font-size:14px"></span>
-<button type="submit" class="btn btn-solid" style="padding:14px">JOIN THE WAITLIST</button>
-<span style="font-size:12px;color:var(--faint)">One email when your wave opens. See our <a href="/privacy.html">Privacy Policy</a>.</span>
+<p class="vh"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<span class="eyebrow">Early access</span>
+<label for="wl-email">Email</label>
+<input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="wl-wallet">Wallet address <span style="color:var(--faint)">(optional)</span></label>
+<input id="wl-wallet" name="wallet" type="text" autocomplete="off" placeholder="0x…" class="m">
+<span id="wl-error" class="err" role="alert"></span>
+<button type="submit" class="btn btn-blue" style="justify-content:center">Join the waitlist</button>
+<span class="micro">One email when your wave opens. <a href="/privacy.html">Privacy</a>.</span>
 </form>
 </div>
 </div>
@@ -282,16 +260,16 @@
 
 </main>
 
-<footer class="site-footer">
-<div class="wrap footer-grid">
-<div><span class="footer-label">PRODUCT</span><a href="#roster">Roster</a><a href="#talk">Talk</a><a href="#cellar">Cellar</a><a href="#gate">The Gate</a><a href="#trust">Trust</a></div>
-<div><span class="footer-label">BUILD</span><a href="/docs.html">Docs</a><a href="#key">API</a><a href="/docs.html#mcp">MCP</a><a href="#cellar">CLI</a></div>
-<div><span class="footer-label">FOLLOW</span><a href="https://x.com/[handle]">X / Twitter</a><a href="[DISCORD LINK]">Discord</a><a href="https://github.com/Noriceapp">GitHub</a></div>
-<div><span class="footer-label">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:[CONTACT EMAIL]">Contact</a></div>
-<p class="footer-legal">© 2026 Norice · [YOUR COMPANY]. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>
+<footer>
+<div class="wrap fgrid">
+<div><a href="#top" class="brand"><svg fill="#3D7BFF" aria-hidden="true"><use href="#star"/></svg>norice</a><span class="micro">Agents act. You sign.</span></div>
+<div><span class="flabel">PRODUCT</span><a href="#how">How it works</a><a href="#rules">Guardrails</a><a href="#models">Models</a><a href="#pricing">Pricing</a></div>
+<div><span class="flabel">BUILD</span><a href="/docs.html">Docs</a><a href="/docs.html#mcp">MCP</a><a href="https://github.com/Noriceapp">GitHub</a></div>
+<div><span class="flabel">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="#trust">Trust</a></div>
+<p class="legal">© 2026 Norice. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>
 </div>
 </footer>
 
-<script src="/assets/main.js" defer></script>
+<script src="/assets/v4.js" defer></script>
 </body>
 </html>
