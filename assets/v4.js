@@ -193,6 +193,7 @@
         appr = { spender: '0x' + raw.slice(34, 74), sname: '', all: raw.slice(-1) === '1', nft: true };
       }
       real = { tx: tx, out: out, inn: inn, appr: appr, to: to, hash: h };
+      try { var u = new URL(location.href); u.searchParams.delete('wallet'); u.searchParams.set('tx', h); u.hash = 'receipt'; history.replaceState(null, '', u); } catch (e) {}
     } catch (e) { real = { err: 'Couldn’t find that transaction on Robinhood Chain. Check the hash, or try again in a minute.' }; }
     realBusy = false; renderReal();
   }
@@ -232,7 +233,10 @@
     var fee = tx.fee && tx.fee.value ? units(tx.fee.value, 18) + ' ETH fee' : '';
     d.appendChild(el('small', null, [fee, tx.timestamp ? new Date(tx.timestamp).toLocaleString() : ''].filter(Boolean).join(' · ')));
     V.appendChild(d);
-    var link = el('a', { href: EXP + '/tx/' + real.hash, target: '_blank', rel: 'noopener', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Explorer ↗');
+    var copy = el('button', { type: 'button', class: 'btn btn-sm', style: 'margin-left:auto' }, 'Copy link');
+    copy.addEventListener('click', function () { if (window.noriceCopyLink) window.noriceCopyLink(copy); });
+    V.appendChild(copy);
+    var link = el('a', { href: EXP + '/tx/' + real.hash, target: '_blank', rel: 'noopener', class: 'btn btn-sm' }, 'Explorer ↗');
     V.appendChild(link);
   }
 
@@ -346,6 +350,10 @@
     setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); setupForm(); render();
     $('run-swap').addEventListener('click', runSwap); $('run-drain').addEventListener('click', runDrain);
     $('txf').addEventListener('submit', function (e) { e.preventDefault(); readTx($('txh').value.trim()); });
+    try {
+      var qtx = new URLSearchParams(location.search).get('tx');
+      if (qtx) { sIdx = scen.length - 1; renderScen(); $('txh').value = qtx; readTx(qtx.trim()); }
+    } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('[data-live-receipt]'), function (a) {
       a.addEventListener('click', function () { sIdx = scen.length - 1; renderScen(); setTimeout(function () { var i = $('txh'); if (i) i.focus({ preventScroll: true }); }, 400); });
     });

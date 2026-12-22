@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs · Norice</title>
-<meta name="description" content="How Norice works: receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
+<meta name="description" content="How Norice works: wallet check, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
 <meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://norice.netlify.app/docs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norice">
 <meta property="og:title" content="Docs · Norice">
-<meta property="og:description" content="How Norice works: receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
+<meta property="og:description" content="How Norice works: wallet check, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
 <meta property="og:image" content="https://norice.netlify.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
 <header class="nav">
 <div class="wrap">
 <a href="/" class="brand" aria-label="Norice home"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a>
-<nav class="links" id="main-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#receipt">Receipt</a><a href="/#rules">Guardrails</a><a href="/#trust">Trust</a><a href="/#roadmap">Roadmap</a><a href="/#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
+<nav class="links" id="main-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#check">Wallet check</a><a href="/#receipt">Receipt</a><a href="/#rules">Guardrails</a><a href="/#trust">Trust</a><a href="/#roadmap">Roadmap</a><a href="/#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
 <div class="nav-end"><a href="/#list" class="btn btn-blue btn-sm">Join waitlist</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div>
 </header>
@@ -38,6 +38,7 @@
 <a href="#overview">Overview</a>
 <a href="#flow">How a request flows</a>
 <span class="flabel">FEATURES</span>
+<a href="#wallet">Wallet check</a>
 <a href="#receipts">Receipts</a>
 <a href="#guardrails">Guardrails</a>
 <a href="#allowances">Allowances</a>
@@ -62,6 +63,18 @@
 <li><b>Simulate.</b> Code replays the exact transaction against the live chain and produces the receipt. It never takes the model's word for what will happen.</li>
 <li><b>Sign.</b> The transaction goes to your wallet. Only you can sign it, or a small allowance you set up yourself.</li>
 </ol>
+</section>
+
+<section id="wallet">
+<h2>Wallet check <span class="status-pill live">LIVE</span></h2>
+<p>Every time you swap or deposit, you give an app permission (an "approval") to move one of your tokens. Most apps ask for an unlimited amount, and the permission stays open until you take it back. Paste a Robinhood Chain wallet address into the <a href="/#check">wallet check</a> and Norice shows:</p>
+<ul>
+<li>every token permission and NFT "approve all" that is still open, read live from the chain;</li>
+<li>who holds it, and whether that address is a verified contract, an unverified one, or a plain wallet;</li>
+<li>whether the amount is exact or unlimited, and how much of your balance it could move right now;</li>
+<li>a Revoke button that asks your own wallet to set the permission back to zero.</li>
+</ul>
+<p>Revoking is an ordinary transaction that you approve in your wallet and pay a small network fee for. It cannot move or spend anything. Share a result with a link like <span class="m">norice.netlify.app/?wallet=0x…</span>.</p>
 </section>
 
 <section id="receipts">
@@ -134,7 +147,7 @@
 <footer>
 <div class="wrap fgrid">
 <div><a href="/" class="brand"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a><span class="micro">Agents act. You sign.</span></div>
-<div><span class="flabel">PRODUCT</span><a href="/#how">How it works</a><a href="/#receipt">Receipt reader</a><a href="/#rules">Guardrails</a><a href="/#pricing">Pricing</a></div>
+<div><span class="flabel">PRODUCT</span><a href="/#how">How it works</a><a href="/#check">Wallet check</a><a href="/#receipt">Receipt reader</a><a href="/#rules">Guardrails</a><a href="/#pricing">Pricing</a></div>
 <div><span class="flabel">PROJECT</span><a href="/docs.html">Docs</a><a href="/#roadmap">Roadmap</a><a href="/#trust">Trust</a></div>
 <div><span class="flabel">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
 <p class="legal">© 2026 Norice. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>

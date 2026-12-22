@@ -30,7 +30,7 @@
 <header class="nav">
 <div class="wrap">
 <a href="#top" class="brand" aria-label="Norice home"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a>
-<nav class="links" id="main-links" aria-label="Main"><a href="#how">How it works</a><a href="#receipt">Receipt</a><a href="#rules">Guardrails</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a><a href="#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
+<nav class="links" id="main-links" aria-label="Main"><a href="#how">How it works</a><a href="#check">Wallet check</a><a href="#receipt">Receipt</a><a href="#rules">Guardrails</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a><a href="#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
 <div class="nav-end"><a href="#list" class="btn btn-blue btn-sm">Join waitlist</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div>
 </header>
@@ -44,7 +44,7 @@
 <a href="#list" class="pill" style="align-self:flex-start"><span class="tag">EARLY ACCESS</span>Agents on Robinhood Chain, with a human on the trigger →</a>
 <h1 class="h1">Agents act.<br><span class="dim">You</span> <span class="mark">sign</span><span class="dim">.</span></h1>
 <p class="lead">Norice gives your AI agents one door onto Robinhood Chain. Every move is simulated first and shown to you as a plain receipt. Nothing leaves your wallet until you say so.</p>
-<div class="ctas"><a href="#list" class="btn btn-blue">Join the waitlist →</a><a href="#how" class="btn">See how a send works</a></div>
+<div class="ctas"><a href="#list" class="btn btn-blue">Join the waitlist →</a><a href="#check" class="btn">Check your wallet, free</a></div>
 <span class="micro">Non-custodial · no seed phrase, ever · built for Robinhood Chain</span>
 </div>
 
@@ -87,6 +87,23 @@
 <div class="panel" style="margin-top:14px">
 <div class="ph"><span id="term-title">norice://send</span><span class="live">running</span></div>
 <div class="term" id="term"></div>
+</div>
+</div>
+</section>
+
+<!-- WALLET CHECK -->
+<section class="sec" id="check">
+<div class="wrap split">
+<div class="sec-head" style="margin-bottom:0">
+<div class="eyebrow">Wallet check · live</div>
+<h2 class="h2">Who can still spend your tokens? <span class="dim">Find out in seconds.</span></h2>
+<p class="lead">Every swap gives an app permission to move one of your tokens, and most people never take it back. Paste a Robinhood Chain wallet address: Norice lists every permission that is still open, flags the risky ones, and lets you revoke them from your own wallet.</p>
+<form id="wf" class="txf" novalidate><label for="wa" class="vh">Wallet address</label><input id="wa" placeholder="0x… wallet address on Robinhood Chain" autocomplete="off" spellcheck="false"><button type="submit" class="btn btn-blue btn-sm">Check</button><button type="button" class="btn btn-sm" id="w-mine">Use my wallet</button></form>
+<span class="micro">Read-only until you press Revoke. Revoking is a normal transaction your own wallet asks you to approve; Norice never holds a key.</span>
+</div>
+<div class="panel">
+<div class="ph"><span>Open permissions</span><span id="w-risk"></span></div>
+<div class="rcpt" id="w-out" aria-live="polite"></div>
 </div>
 </div>
 </section>
@@ -214,7 +231,7 @@
 <p class="lead">We only move an item to “Built” when you can use it.</p>
 </div>
 <div class="road">
-<div class="card"><span class="road-tag built">BUILT</span><h3>Readable receipts</h3><p>Paste any Robinhood Chain transaction and read what left the wallet, what came back, who was on the other side and whether new approvals were granted.</p><a href="#receipt" class="micro" data-live-receipt style="color:var(--sky)">TRY IT →</a></div>
+<div class="card"><span class="road-tag built">BUILT</span><h3>Wallet check and receipts</h3><p>See every app that can still move your tokens and revoke the risky ones. Paste any transaction and read it as a plain receipt.</p><a href="#check" class="micro" style="color:var(--sky)">TRY IT →</a></div>
 <div class="card"><span class="road-tag built">BUILT</span><h3>$NORICE contract</h3><p>Fixed 1,000,000,000 supply, no mint, no owner, no pause. Written and passing its tests; not deployed yet.</p></div>
 <div class="card"><span class="road-tag next">NEXT</span><h3>Simulate before you sign</h3><p>Connect a wallet and see the receipt for a transaction before it is signed, not after.</p></div>
 <div class="card"><span class="road-tag next">NEXT</span><h3>Onchain spending limits</h3><p>Small allowances for agents that are capped by your rules and expire on their own, with a one-transaction kill switch.</p></div>
@@ -232,7 +249,7 @@
 <h2 class="h2">No subscription. <span class="dim">Pay for what you use.</span></h2>
 </div>
 <div class="prices">
-<div class="price"><span class="t">GUEST</span><span class="big">Free</span><p>Read any Robinhood Chain transaction as a plain receipt and try every demo. No wallet, no signup.</p><a href="#receipt" class="btn" data-live-receipt style="justify-content:center">Read a transaction</a></div>
+<div class="price"><span class="t">GUEST</span><span class="big">Free</span><p>Check any wallet’s open permissions, revoke the risky ones and read any transaction as a plain receipt. No signup.</p><a href="#check" class="btn" style="justify-content:center">Check a wallet</a></div>
 <div class="price hot"><span class="t">WALLET</span><span class="big">Pay per use</span><p>Agents, the gate and your guardrails on your own wallet. Top up in ETH or USDC; a small fee per signed action, always shown before you sign.</p><a href="#list" class="btn btn-blue" style="justify-content:center">Join the waitlist</a></div>
 <div class="price"><span class="t">BUILDER</span><span class="big">Volume</span><p>Put the gate inside your own app. Team policies, multi-signer approvals, volume pricing.</p><a href="#list" class="btn" style="justify-content:center">Ask for builder access</a></div>
 </div>
@@ -249,8 +266,9 @@
 <div class="wrap">
 <div class="sec-head"><div class="eyebrow">Questions</div><h2 class="h2">Straight answers.</h2></div>
 <div class="faq">
-<details><summary>Can I use Norice today?</summary><p>Partly. The receipt reader works now: paste a Robinhood Chain transaction on this page and read it in plain words. Agents, wallet simulation and spending limits open to the waitlist in waves; see the roadmap above for what is built and what is next.</p></details>
-<details><summary>What will it cost?</summary><p>Reading receipts is free. For agents there is no subscription: you top up credit in ETH or USDC and pay a small fee per signed action, always shown before you sign. Exact prices are published before launch, and nothing is charged during early access.</p></details>
+<details><summary>Can I use Norice today?</summary><p>Partly. Two tools work now: the wallet check shows and revokes open token permissions, and the receipt reader turns any Robinhood Chain transaction into plain words. Agents, wallet simulation and spending limits open to the waitlist in waves; see the roadmap above for what is built and what is next.</p></details>
+<details><summary>Is revoking safe?</summary><p>Yes. Revoking sets an app’s permission back to zero; it can’t move or spend anything. Your own wallet shows the request before you approve it, and you only pay the small network fee.</p></details>
+<details><summary>What will it cost?</summary><p>The wallet check and receipts are free. For agents there is no subscription: you top up credit in ETH or USDC and pay a small fee per signed action, always shown before you sign. Exact prices are published before launch, and nothing is charged during early access.</p></details>
 <details><summary>How is this different from my wallet’s own warnings?</summary><p>Wallets warn about one transaction at a time. Norice sits between an AI agent and your wallet: it checks every request against rules you wrote, simulates it, explains it in plain words, and keeps a log of what your agent tried to do.</p></details>
 <details><summary>Can a Norice agent take my funds?</summary><p>No. Agents can only prepare a transaction and ask your wallet to sign it. Small allowances you choose to grant are capped onchain, limited to contracts you allow, and expire on their own.</p></details>
 <details><summary>What if the AI makes a mistake?</summary><p>The model only plans. Deterministic code simulates the exact transaction on the live chain and checks it against your rules. If the result doesn't match what you asked for, it stops before reaching you.</p></details>
@@ -291,7 +309,7 @@
 <footer>
 <div class="wrap fgrid">
 <div><a href="#top" class="brand"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a><span class="micro">Agents act. You sign.</span></div>
-<div><span class="flabel">PRODUCT</span><a href="#how">How it works</a><a href="#receipt">Receipt reader</a><a href="#rules">Guardrails</a><a href="#pricing">Pricing</a></div>
+<div><span class="flabel">PRODUCT</span><a href="#how">How it works</a><a href="#check">Wallet check</a><a href="#receipt">Receipt reader</a><a href="#rules">Guardrails</a><a href="#pricing">Pricing</a></div>
 <div><span class="flabel">PROJECT</span><a href="/docs.html">Docs</a><a href="#roadmap">Roadmap</a><a href="#trust">Trust</a></div>
 <div><span class="flabel">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
 <p class="legal">© 2026 Norice. Software, not a broker or adviser; nothing here is financial advice. Onchain transactions are final. $NORICE is a utility coin for fee discounts, not an investment. Not affiliated with or endorsed by Robinhood.</p>
@@ -300,5 +318,6 @@
 
 <script src="/assets/v4.js" defer></script>
 <script src="/assets/page.js" defer></script>
+<script src="/assets/wallet.js" defer></script>
 </body>
 </html>

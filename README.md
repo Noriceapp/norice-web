@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 | `assets/v4.css` | All styles |
 | `assets/v4.js` | Landing page interactions and the receipt reader |
 | `assets/page.js` | Menu drawer, scroll and swipe animations (every page) |
+| `assets/wallet.js` | Wallet check: open token permissions and revoke |
 | `favicon.svg`, `og-image.png` | Tab icon and social share image |
 | `robots.txt`, `sitemap.xml` | Search engine basics |
 | `netlify.toml` | Netlify settings and security headers |
