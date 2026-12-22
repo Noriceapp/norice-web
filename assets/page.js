@@ -47,7 +47,7 @@
     panel.addEventListener('touchend', function () { panel.style.transition = ''; if (dx > 70) setOpen(false); else panel.style.transform = ''; sx = null; });
   }
 
-  /* ---------- 3D compass star in the hero demo ---------- */
+  /* ---------- 3D spinning star in the hero demo ---------- */
   var wrap = doc.getElementById('net-wrap'), core = doc.getElementById('core');
   if (wrap && doc.getElementById('star')) (function () {
     var N = 14, DEPTH = 1.15; // layers and px between them
@@ -64,47 +64,21 @@
     rig.innerHTML = html;
     wrap.appendChild(box);
     wrap.classList.add('has-3d');
-    
-    // compass physics: the heading swings to a new bearing with a little overshoot
-    var head = 0, hv = 0, target = 0, yaw = 0, yv = 0.35, pitch = 22, pv = 0, t0 = performance.now(), last = t0, nextSwing = t0 + 2600;
-    var drag = null, scrollKick = 0, lastY = window.scrollY;
-    function swing(amount) { target = head + amount; }
+
+    // steady spin like the original logo, with a slow 3D sway so the depth shows
+    var t0 = performance.now();
     function frame(now) {
-      var dt = Math.min(48, now - last) / 16.67; last = now;
-      if (!reduce) {
-        if (now > nextSwing && !drag) { swing((Math.random() < 0.5 ? -1 : 1) * (50 + Math.random() * 110)); nextSwing = now + 3200 + Math.random() * 2200; }
-        // spring toward the bearing (compass needle)
-        hv += ((target - head) * 0.018 - hv * 0.085) * dt; head += hv * dt;
-        if (!drag) {
-          yv += (0.35 - yv) * 0.02 * dt;                    // ease back to a slow turn
-          pv += ((22 + Math.sin((now - t0) / 1900) * 9 - pitch) * 0.03 - pv * 0.12) * dt;
-        }
-        yaw += (yv + scrollKick) * dt; pitch += pv * dt; scrollKick *= Math.pow(0.9, dt);
-      }
-      rig.style.transform = 'rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + yaw.toFixed(2) + 'deg) rotateZ(' + head.toFixed(2) + 'deg)';
+      var t = reduce ? 0 : now - t0;
+      var spin = (t / 30000) * 360;                       // one smooth turn every 30 s
+      var pitch = 18 + Math.sin(t / 2600) * 7;
+      var yaw = Math.sin(t / 3400) * 18;
+      rig.style.transform = 'rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + yaw.toFixed(2) + 'deg) rotateZ(' + spin.toFixed(2) + 'deg)';
       if (!reduce) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-
-    // drag to spin (mouse or finger), with inertia
-    box.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; box.setPointerCapture(e.pointerId); box.classList.add('grab'); });
-    box.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y, dtm = Math.max(8, performance.now() - drag.t);
-      yaw += dx * 0.9; pitch = Math.max(-60, Math.min(70, pitch - dy * 0.6));
-      yv = dx * 0.9 / (dtm / 16.67); pv = 0;
-      drag.x = e.clientX; drag.y = e.clientY; drag.t = performance.now();
-      if (reduce) requestAnimationFrame(frame);
-    });
-    function endDrag() { if (!drag) return; drag = null; box.classList.remove('grab'); yv = Math.max(-25, Math.min(25, yv)); }
-    box.addEventListener('pointerup', endDrag); box.addEventListener('pointercancel', endDrag);
-    // scrolling gives it a push
-    window.addEventListener('scroll', function () { var y = window.scrollY; scrollKick = Math.max(-12, Math.min(12, scrollKick + (y - lastY) * 0.06)); lastY = y; }, { passive: true });
-    // the demo's sign / block events: glow and a quick swing
+    // the demo's sign / block events: green or red glow
     if (core && 'MutationObserver' in window) new MutationObserver(function () {
-      var ok = core.classList.contains('ok'), bad = core.classList.contains('bad');
-      box.classList.toggle('ok', ok); box.classList.toggle('bad', bad);
-      if (ok) { swing(180); yv += 6; } if (bad) { hv += (Math.random() < 0.5 ? -1 : 1) * 9; pv -= 3; }
+      box.classList.toggle('ok', core.classList.contains('ok')); box.classList.toggle('bad', core.classList.contains('bad'));
     }).observe(core, { attributes: true, attributeFilter: ['class'] });
   })();
 
