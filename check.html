@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Approval Checker · Norice</title>
-<meta name="description" content="Free, read-only scan of every token approval a Robinhood Chain wallet still grants. Find unlimited and risky approvals and revoke them from your own wallet.">
+<meta name="description" content="Free, read-only scan of every token approval an Ethereum or Robinhood Chain wallet still grants. Find unlimited and risky approvals and revoke them from your own wallet.">
 <meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Who can still move your tokens? · Norice">
-<meta property="og:description" content="Free, read-only approval scan for Robinhood Chain wallets.">
+<meta property="og:description" content="Free, read-only approval scan for Ethereum and Robinhood Chain wallets.">
 <meta property="og:image" content="https://norice.netlify.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,8 @@
 .ck-hero{padding:64px 0 24px}
 .ck-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .ck-form input{flex:1 1 420px;min-width:0;padding:15px 16px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px}
-.ck-form input:focus{outline:none;border-color:var(--sky)}
+.ck-form input:focus,.ck-form select:focus{outline:none;border-color:var(--sky)}
+.ck-form select{padding:0 14px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;font-size:15px;min-height:52px}
 .ck-note{margin-top:12px}
 .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 14px}
 @media (max-width:760px){.sum{grid-template-columns:1fr 1fr}}
@@ -61,13 +62,15 @@
 <div class="wrap">
 <span class="pill"><span class="tag">FREE TOOL</span>Read-only · nothing to sign to scan</span>
 <h1 class="h1" style="margin-top:22px;font-size:clamp(38px,5.4vw,68px)">Who can still move<br><span class="dim">your</span> <span class="mark">tokens</span><span class="dim">?</span></h1>
-<p class="lead" style="max-width:720px;margin-top:18px">Approvals never expire on their own. Paste any Robinhood Chain address to list every allowance it still grants, and see which ones are unlimited, unverified or flagged. Found one you don't need? Revoke it from your own wallet.</p>
+<p class="lead" style="max-width:720px;margin-top:18px">Approvals never expire on their own. Pick a chain and paste any wallet address to list every allowance it still grants, and see which ones are unlimited, unverified or flagged. Found one you don't need? Revoke it from your own wallet.</p>
 <form class="ck-form" id="ck-form" novalidate>
 <label for="addr" class="vh">Wallet address</label>
-<input id="addr" name="addr" placeholder="0x… wallet address on Robinhood Chain" autocomplete="off" spellcheck="false">
+<label for="chain" class="vh">Chain</label>
+<select id="chain" name="chain"><option value="eth">Ethereum</option><option value="rh">Robinhood Chain</option><option disabled>Base · soon</option><option disabled>Arbitrum · soon</option></select>
+<input id="addr" name="addr" placeholder="0x… wallet address" autocomplete="off" spellcheck="false">
 <button type="submit" class="btn btn-blue" id="scan">Scan approvals</button>
 </form>
-<p class="micro ck-note" id="msg" role="status" aria-live="polite">Data comes straight from the public Robinhood Chain RPC and Blockscout. Norice stores nothing.</p>
+<p class="micro ck-note" id="msg" role="status" aria-live="polite">Data comes straight from public RPC nodes and Blockscout explorers. Norice stores nothing.</p>
 <div class="bar" id="bar" hidden><i id="bar-i"></i></div>
 </div>
 </section>
@@ -111,7 +114,7 @@
 <div><a href="/" class="brand"><img src="/favicon.svg" width="26" height="26" alt="">norice</a><span class="micro">Agents act. You sign.</span></div>
 <div><span class="flabel">PRODUCT</span><a href="/">Home</a><a href="/check.html">Approval Checker</a><a href="/#pricing">Pricing</a></div>
 <div><span class="flabel">LEGAL</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/#trust">Trust</a></div>
-<p class="legal">© 2026 Norice. Read-only tool; results come from public chain data and may be incomplete. Not financial advice. Not affiliated with or endorsed by Robinhood.</p>
+<p class="legal">© 2026 Norice. Read-only tool; results come from public chain data and may be incomplete. Not financial advice. Not affiliated with any chain or exchange.</p>
 </div>
 </footer>
 <script src="/assets/check.js" defer></script>
