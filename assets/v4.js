@@ -346,6 +346,9 @@
     setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); setupForm(); render();
     $('run-swap').addEventListener('click', runSwap); $('run-drain').addEventListener('click', runDrain);
     $('txf').addEventListener('submit', function (e) { e.preventDefault(); readTx($('txh').value.trim()); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-live-receipt]'), function (a) {
+      a.addEventListener('click', function () { sIdx = scen.length - 1; renderScen(); setTimeout(function () { var i = $('txh'); if (i) i.focus({ preventScroll: true }); }, 400); });
+    });
     $('r-sign').addEventListener('click', function () { decide(true); }); $('r-reject').addEventListener('click', function () { decide(false); });
     if (!reduce) stepTimer = setInterval(function () { stepIdx = (stepIdx + 1) % 4; renderSteps(); }, 4200);
     setTimeout(runSwap, 900);
