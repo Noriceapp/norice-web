@@ -1,6 +1,6 @@
 # Norice website
 
-Landing page for **Norice**: AI agents on Robinhood Chain that simulate every transaction and wait for your signature.
+Landing page and docs for **Norice**: a guard between AI agents and your wallet on Robinhood Chain. Every move is simulated, explained as a plain receipt, and waits for your signature.
 
 Plain HTML, CSS and JavaScript. No framework, no build step.
 
@@ -8,50 +8,24 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Landing page (roster, chat demo, cellar, the Gate, developers, pricing, waitlist) |
-| `docs.html` | Developer docs |
-| `terms.html`, `privacy.html` | **Drafts.** Have a lawyer review before going live |
-| `thanks.html` | Shown after the waitlist form if JavaScript is off |
-| `404.html` | Not-found page (Netlify uses it automatically) |
-| `assets/style.css` | All styles |
-| `assets/main.js` | All interactions (no dependencies) |
-| `favicon.svg`, `og-image.png` | Tab icon and social share image (1200×630) |
+| `index.html` | Landing page, including the live receipt reader |
+| `docs.html` | How Norice works, with what is live today |
+| `terms.html`, `privacy.html` | Early-access legal pages |
+| `thanks.html`, `404.html` | Waitlist thank-you and not-found pages |
+| `assets/v4.css` | All styles |
+| `assets/v4.js` | Landing page interactions and the receipt reader |
+| `assets/page.js` | Mobile menu for the other pages |
+| `favicon.svg`, `og-image.png` | Tab icon and social share image |
+| `robots.txt`, `sitemap.xml` | Search engine basics |
 | `netlify.toml` | Netlify settings and security headers |
 
-## Preview locally
+## Deploying
 
-```
-python3 -m http.server 8080
-```
+Netlify builds only the `main` branch. Work happens on `dev`; merging `dev` into `main` publishes the site (one deploy).
 
-Then open http://localhost:8080. The waitlist form only saves emails once the site is on Netlify.
-
-## Deploy on Netlify
-
-1. Push this repo to GitHub.
-2. On Netlify: **Add new project → Import an existing project → GitHub**, then pick this repo.
-3. Leave the build command empty. The publish directory is `.` (already set in `netlify.toml`).
-4. Deploy. Every push to `main` deploys again automatically.
-5. **Domain:** Project configuration → Domain management → add your domain.
-
-### Waitlist emails
-
-The form uses **Netlify Forms** (`data-netlify="true"`, form name `waitlist`).
-After the first deploy, submissions appear under **Forms → waitlist** in the Netlify dashboard.
-Turn on email notifications there if you want each signup in your inbox.
-Check your Netlify plan's form submission limit.
-
-## Fill in before launch
-
-Search the files for `[` to find every placeholder:
-
-- `[your-domain]`: your real domain (index.html meta tags, docs code samples)
-- `[PRICE]`, `[FEE]`, `[N]`, `[DISCOUNT]`, `[AMOUNT]`: pricing and demo numbers
-- `[CONTACT EMAIL]`, `[YOUR COMPANY]`, `[handle]`, `[DISCORD LINK]`, `[YOUR-ORG]`
-- `[0x…]`: the $NORICE contract address once deployed (docs.html)
-- Everything in `terms.html` and `privacy.html` marked `[BRACKETED]`
+The waitlist uses Netlify Forms (form name `waitlist`); entries appear under **Forms** in the Netlify dashboard.
 
 ## Notes
 
 - Not affiliated with or endorsed by Robinhood.
-- $NORICE is described as an optional utility coin for fee discounts. Get legal advice before selling or distributing it.
+- $NORICE is an optional utility coin for fee discounts; get legal advice before selling or distributing it.
