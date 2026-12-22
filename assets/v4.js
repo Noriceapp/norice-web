@@ -346,6 +346,14 @@
     setupNet(); setupMarquee(); renderSteps(); renderScen(); renderRules(); renderModels(); renderCode(); setupForm(); render();
     $('run-swap').addEventListener('click', runSwap); $('run-drain').addEventListener('click', runDrain);
     $('txf').addEventListener('submit', function (e) { e.preventDefault(); readTx($('txh').value.trim()); });
+    var mb = $('menu-btn'), ml = $('main-links');
+    if (mb && ml) {
+      mb.addEventListener('click', function () { var open = ml.classList.toggle('open'); mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); });
+      ml.addEventListener('click', function (e) { if (e.target.tagName === 'A') { ml.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Open menu'); } });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-live-receipt]'), function (a) {
+      a.addEventListener('click', function () { sIdx = scen.length - 1; renderScen(); setTimeout(function () { var i = $('txh'); if (i) i.focus({ preventScroll: true }); }, 400); });
+    });
     $('r-sign').addEventListener('click', function () { decide(true); }); $('r-reject').addEventListener('click', function () { decide(false); });
     if (!reduce) stepTimer = setInterval(function () { stepIdx = (stepIdx + 1) % 4; renderSteps(); }, 4200);
     setTimeout(runSwap, 900);
