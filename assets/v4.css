@@ -292,3 +292,51 @@ footer{padding:48px 0}
 .kv th{font-family:var(--mono);font-weight:400;color:var(--sky);white-space:nowrap}
 .kv td{color:var(--text2)}
 .kv thead th{color:var(--quiet);font-size:11px;letter-spacing:.1em}
+
+
+/* ===== menu drawer: three lines, top right, every screen size ===== */
+.menu-btn{display:flex!important}
+.drawer{position:fixed;inset:0;z-index:60}
+.drawer-scrim{position:absolute;inset:0;background:rgba(6,8,11,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(380px,88vw);background:linear-gradient(180deg,var(--panel2),var(--bg2));border-left:1px solid var(--line2);padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px;transform:translateX(104%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.drawer.open .drawer-scrim{opacity:1}
+.drawer.open .drawer-panel{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:center}
+.drawer-x{width:38px;height:38px;border:1px solid var(--line2);background:transparent;color:var(--text2);font-size:15px}
+.drawer-links{display:flex;flex-direction:column}
+.drawer-links a{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);color:var(--text);font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;opacity:0;transform:translateX(26px);transition:opacity .4s,transform .4s,color .15s;transition-delay:calc(var(--i)*45ms + 80ms)}
+.drawer.open .drawer-links a{opacity:1;transform:none}
+.drawer-links a:hover{color:var(--sky)}
+.drawer-links .dn{font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:400}
+.drawer-links .da{margin-left:auto;color:var(--quiet);font-family:var(--mono);font-size:14px}
+.drawer-cta{justify-content:center}
+.drawer-foot{margin-top:auto;display:flex;gap:18px;align-items:center;font-size:14px}
+.drawer-foot .micro{margin-left:auto}
+@media (pointer:fine){.drawer-foot .micro{display:none}}
+html.menu-open{overflow:hidden}
+
+/* ===== motion: reveal in 3D, tilt, scroll-linked ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:linear-gradient(90deg,var(--blue),var(--sky));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.motion .rv{opacity:0;transform:perspective(1100px) translate3d(0,46px,0) rotateX(18deg);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms);will-change:transform}
+.motion .rv.in{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(var(--ry,0deg)) scale(var(--ss,1))}
+.motion .rv.in.settled{transition:opacity .3s,transform .28s ease-out}
+.motion .rv.in.tilting{transition:opacity .3s,transform .1s linear}
+.motion .stage.rv{transform-origin:50% 0}
+.tilt{position:relative}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(157,178,211,.12),transparent 45%);opacity:0;transition:opacity .25s}
+.tilt.tilting::after{opacity:1}
+.motion .final .bgstar{animation:turn3d 30s linear infinite}
+@keyframes turn3d{from{transform:perspective(900px) rotateY(0) rotateZ(0)}to{transform:perspective(900px) rotateY(360deg) rotateZ(90deg)}}
+
+/* ===== swipe rows on phones ===== */
+.dots{display:none}
+@media (max-width:700px){
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:8px 24px 14px;scrollbar-width:none;perspective:1000px}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%;scroll-snap-align:center}
+  .motion .swipe>.rv.in:not(.focus){opacity:.55}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .dots button{width:22px;height:4px;padding:0;border:0;background:var(--line2);transition:background .25s,width .25s}
+  .dots button.on{width:34px;background:var(--sky)}
+}
+.drawer-panel:focus{outline:none}

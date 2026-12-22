@@ -1,9 +1,150 @@
-/* Norice sub-pages: mobile menu */
+/* Norice: menu drawer, scroll and swipe motion. Shared by every page. */
 (function () {
   'use strict';
-  var mb = document.getElementById('menu-btn'), ml = document.getElementById('main-links');
-  if (!mb || !ml) return;
-  function set(open) { ml.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
-  mb.addEventListener('click', function () { set(!ml.classList.contains('open')); });
-  ml.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+  var doc = document, root = doc.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+  /* ---------- menu drawer (three lines, top right) ---------- */
+  var btn = doc.getElementById('menu-btn'), links = doc.getElementById('main-links');
+  if (btn && links) {
+    var onHome = location.pathname === '/' || /index\.html$/.test(location.pathname);
+    var home = onHome ? '' : '/';
+    var drawer = doc.createElement('aside');
+    drawer.className = 'drawer'; drawer.id = 'drawer'; drawer.setAttribute('aria-label', 'Menu'); drawer.hidden = true;
+    var items = Array.prototype.map.call(links.querySelectorAll('a'), function (a, i) {
+      return '<a href="' + a.getAttribute('href') + '" style="--i:' + i + '"><span class="dn">' + String(i + 1).padStart(2, '0') + '</span>' + a.textContent + '<span class="da">→</span></a>';
+    }).join('');
+    drawer.innerHTML =
+      '<div class="drawer-scrim" data-close></div>' +
+      '<div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">' +
+      '<div class="drawer-top"><span class="flabel">MENU</span><button type="button" class="drawer-x" data-close aria-label="Close menu">✕</button></div>' +
+      '<nav class="drawer-links">' + items + '</nav>' +
+      '<a href="' + home + '#list" class="btn btn-blue drawer-cta">Join the waitlist →</a>' +
+      '<div class="drawer-foot"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><span class="micro">Swipe right to close</span></div>' +
+      '</div>';
+    doc.body.appendChild(drawer);
+    var panel = drawer.querySelector('.drawer-panel'); panel.tabIndex = -1;
+    function setOpen(open) {
+      if (open) { drawer.hidden = false; requestAnimationFrame(function () { drawer.classList.add('open'); }); }
+      else { drawer.classList.remove('open'); setTimeout(function () { if (!drawer.classList.contains('open')) drawer.hidden = true; }, 380); panel.style.transform = ''; }
+      root.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) setTimeout(function () { panel.focus({ preventScroll: true }); }, 60);
+      else btn.focus({ preventScroll: true });
+    }
+    btn.setAttribute('aria-controls', 'drawer');
+    btn.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]') || e.target.closest('a')) setOpen(false);
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false); });
+    // swipe right to close
+    var sx = null, dx = 0;
+    panel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; dx = 0; panel.style.transition = 'none'; }, { passive: true });
+    panel.addEventListener('touchmove', function (e) { if (sx === null) return; dx = Math.max(0, e.touches[0].clientX - sx); panel.style.transform = 'translateX(' + dx + 'px)'; }, { passive: true });
+    panel.addEventListener('touchend', function () { panel.style.transition = ''; if (dx > 70) setOpen(false); else panel.style.transform = ''; sx = null; });
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+  root.classList.add('motion');
+
+  /* ---------- scroll progress line ---------- */
+  var bar = doc.createElement('div'); bar.className = 'progress'; doc.body.appendChild(bar);
+
+  /* ---------- reveal on scroll, in 3D ---------- */
+  var sel = '.sec-head,.hero-copy>*,.stage,.card,.price,.step,.panel,.faq details,.coin,.final .wrap>*,.doc>*,.doc section,.fgrid>*';
+  var els = Array.prototype.filter.call(doc.querySelectorAll(sel), function (el) {
+    return !el.closest('.drawer') && !(el.parentElement && el.parentElement.closest('.rv'));
+  });
+  els.forEach(function (el) {
+    el.classList.add('rv');
+    var sib = Array.prototype.indexOf.call(el.parentElement.children, el);
+    el.style.setProperty('--d', Math.min(sib, 6) * 70 + 'ms');
+  });
+  function show(el) {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in'); if (io) io.unobserve(el);
+    setTimeout(function () { el.classList.add('settled'); }, 1000 + (parseInt(el.style.getPropertyValue('--d'), 10) || 0));
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var row = e.target.parentElement && e.target.parentElement.classList.contains('swipe') ? e.target.parentElement.children : [e.target];
+      Array.prototype.forEach.call(row, show);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+
+  /* ---------- 3D tilt: follows the mouse on desktop ---------- */
+  if (!coarse) {
+    Array.prototype.forEach.call(doc.querySelectorAll('.card,.price,.stage'), function (el) {
+      el.classList.add('tilt');
+      var max = el.classList.contains('stage') ? 5 : 7;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (x * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * max).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+        el.classList.add('tilting');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.classList.remove('tilting');
+      });
+    });
+  }
+
+  /* ---------- scroll-linked 3D (works while swiping on a phone) ---------- */
+  var stage = doc.querySelector('.stage');
+  var flow = coarse ? Array.prototype.slice.call(doc.querySelectorAll('.card,.price,.step')) : [];
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight, max = root.scrollHeight - vh;
+    if (window.scrollY >= max - 60) els.forEach(show);
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    if (stage) {
+      var t = Math.min(1, Math.max(0, window.scrollY / (vh * 0.9)));
+      stage.style.setProperty('--sx', (t * 16).toFixed(2) + 'deg');
+      stage.style.setProperty('--ss', (1 - t * 0.06).toFixed(3));
+    }
+    for (var i = 0; i < flow.length; i++) {
+      var el = flow[i]; if (!el.classList.contains('in')) continue;
+      var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
+      var c = (r.top + r.height / 2) / vh - 0.5; // -0.5 top .. 0.5 bottom
+      el.style.setProperty('--rx', (c * 14).toFixed(2) + 'deg');
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* ---------- swipe cards on phones, with dots ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll('.road,.prices'), function (row) {
+    row.classList.add('swipe');
+    var kids = Array.prototype.slice.call(row.children);
+    var dots = doc.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+    kids.forEach(function (k, i) {
+      var b = doc.createElement('button'); b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', function () { row.scrollTo({ left: k.offsetLeft - row.offsetLeft - 24, behavior: 'smooth' }); });
+      dots.appendChild(b);
+    });
+    row.parentNode.insertBefore(dots, row.nextSibling);
+    function mark() {
+      var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+      kids.forEach(function (k, i) { var d = Math.abs(k.offsetLeft - row.offsetLeft + k.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === best); });
+      kids.forEach(function (k, i) { k.classList.toggle('focus', i === best); });
+      if (row.scrollWidth > row.clientWidth + 4) kids.forEach(function (k) {
+        var off = (k.offsetLeft - row.offsetLeft + k.offsetWidth / 2 - mid) / row.clientWidth;
+        k.style.setProperty('--ry', Math.max(-30, Math.min(30, -off * 40)).toFixed(2) + 'deg');
+      });
+    }
+    row.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  });
 })();
