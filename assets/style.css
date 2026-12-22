@@ -1,25 +1,25 @@
 /* Norice — retro terminal theme */
 :root {
-  --bg: #0B0A08;
-  --bg-2: #0F0D0A;
-  --panel: #110F0C;
-  --panel-deep: #0E0C09;
-  --line: #3A3127;
-  --line-soft: #1F1B16;
-  --text: #EDE6DA;
-  --text-2: #D9CFC0;
-  --muted: #BDB3A4;
-  --quiet: #9C9284;
-  --faint: #7D7366;
-  --amber: #FFB347;
-  --amber-hover: #FFD08A;
-  --on-amber: #1A1206;
+  --bg: #04060C;
+  --bg-2: #070B16;
+  --panel: #0A1020;
+  --panel-deep: #070B16;
+  --line: #18223F;
+  --line-soft: #121A33;
+  --text: #EEF2FF;
+  --text-2: #CDD6F0;
+  --muted: #A3AECB;
+  --quiet: #7C88A8;
+  --faint: #5C6786;
+  --amber: #3D7BFF;
+  --amber-hover: #7FB0FF;
+  --on-amber: #FFFFFF;
   --green: #8FD9AE;
   --green-bg: #13261B;
   --red: #F2A48C;
   --red-bg: #2E1612;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Space Grotesk", var(--sans);
+  --display: Sora, var(--sans);
   --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
-  background-image: radial-gradient(rgba(255, 179, 71, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(127, 176, 255, 0.06) 1px, transparent 1px);
   background-size: 6px 6px;
   color: var(--text);
   font-family: var(--sans);
@@ -53,6 +53,9 @@ button { font: inherit; cursor: pointer; }
 .site-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--mono); font-weight: 700; letter-spacing: 0.12em; }
 .brand:hover { color: var(--text); }
+.brand svg { display: none; }
+.brand::before { content: ""; width: 26px; height: 26px; background: url(/favicon.svg) center / contain no-repeat; }
+.brand { font-family: var(--display); letter-spacing: 0.02em; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--amber); }
@@ -72,7 +75,7 @@ button { font: inherit; cursor: pointer; }
 .pill { padding: 7px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; border: 1px solid #4A3F33; background: transparent; color: var(--muted); }
 .pill[aria-pressed="true"] { border-color: var(--amber); background: var(--amber); color: var(--on-amber); }
 .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; padding: 4px 8px; }
-.tag-hosted { background: #2A2219; color: #FFCF8F; }
+.tag-hosted { background: #0D1838; color: #CFE0FF; }
 .tag-local, .tag-ok { background: var(--green-bg); color: var(--green); }
 .tag-no { background: #1C1813; color: var(--faint); }
 
@@ -117,7 +120,7 @@ table.t tbody tr:last-child td, table.t tbody tr:last-child th { border-bottom: 
 .doc p, .doc li { color: var(--text-2); }
 .doc p { margin: 0; }
 .doc section { display: flex; flex-direction: column; gap: 10px; }
-.draft-note { border: 1px dashed var(--amber); background: #17120B; color: #FFCF8F; padding: 14px 18px; font-size: 14px; }
+.draft-note { border: 1px dashed var(--amber); background: #0D1838; color: #CFE0FF; padding: 14px 18px; font-size: 14px; }
 .code { background: var(--panel-deep); border: 1px solid var(--line); padding: 18px; font-family: var(--mono); font-size: 13px; color: var(--text-2); white-space: pre; overflow-x: auto; }
 .docs-layout { max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .docs-side { flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
