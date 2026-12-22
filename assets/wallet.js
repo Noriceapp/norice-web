@@ -7,6 +7,8 @@
   var T_APPROVAL = '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';
   var T_ALL = '0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31';
   var BIG = 10n ** 40n;
+  var NORICE = '0x5f7e8a0675498baeddf29e004d44b31c4f436500'; // the only official $NORICE
+  function lookalike(sym, name) { return /n[o0]r[i1l]ce/i.test(String(sym || '') + ' ' + String(name || '')); }
   var doc = document, $ = function (id) { return doc.getElementById(id); };
   var form = $('wf'), input = $('wa'), out = $('w-out'), riskEl = $('w-risk');
   if (!form || !out) return;
@@ -154,10 +156,23 @@
         p.isContract = s.is_contract === true || (!!s.unknown && s.is_contract == null); p.verified = !!s.is_verified;
         p.unlimited = p.kind === 'all' || p.amount >= BIG;
         p.level = !p.isContract ? 'bad' : (!p.verified && p.unlimited) ? 'bad' : (p.unlimited || !p.verified) ? 'warn' : 'ok';
+        p.official = p.token === NORICE; p.fake = !p.official && lookalike(t.info.symbol, t.info.name);
+        if (p.fake) p.level = 'bad';
       });
+      // tokens this wallet holds: mark the official $NORICE and any copies that use its name
+      var held = { official: null, fakes: [] };
+      try {
+        var tb = await getJ('/api/v2/addresses/' + owner + '/token-balances', 2);
+        (Array.isArray(tb) ? tb : []).forEach(function (b) {
+          var t = b.token || {}, a = String(t.address_hash || t.address || '').toLowerCase();
+          if (!a) return;
+          if (a === NORICE) held.official = b.value || '0';
+          else if (lookalike(t.symbol, t.name)) held.fakes.push({ addr: a, sym: clean(t.symbol || t.name || shortA(a), 14) });
+        });
+      } catch (e) {}
       var rank = { bad: 0, warn: 1, ok: 2 };
       open.sort(function (a, b) { return rank[a.level] - rank[b.level]; });
-      last = { addr: addr, owner: owner, items: open, total: list.length, partial: partial };
+      last = { addr: addr, owner: owner, items: open, total: list.length, partial: partial, held: held };
       try { var u = new URL(location.href); u.searchParams.delete('tx'); u.searchParams.set('wallet', addr); u.hash = 'check'; history.replaceState(null, '', u); } catch (e) {}
       render(last);
     } catch (e) {
@@ -186,6 +201,11 @@
       el('div', { class: 'w-addr m' }, shortA(s.addr))
     ]);
     out.appendChild(head);
+    var h = s.held || {}, tf = [];
+    if (h.official != null) tf.push(el('span', { class: 'flag ok' }, '✓ HOLDS OFFICIAL $NORICE · ' + units(h.official, 18)));
+    (h.fakes || []).forEach(function (f) { tf.push(el('a', { class: 'flag bad', href: EXP + '/token/' + f.addr, target: '_blank', rel: 'noopener', title: 'Not the official $NORICE contract' }, '✕ FAKE ' + f.sym + ' · ' + shortA(f.addr))); });
+    if (tf.length) out.appendChild(el('div', { class: 'w-tokflags' }, tf));
+    if ((h.fakes || []).length) out.appendChild(el('p', { class: 'micro', style: 'margin:0 0 12px;color:var(--bad)' }, 'This wallet holds a token that copies the Norice name. It is not ours: don’t buy it, approve it or interact with it. The only official contract is 0x5F7E…6500.'));
     if (!s.items.length) {
       out.appendChild(el('div', { class: 'verdict ok' }, [el('div', null, ['✓ No open permissions', el('small', null, s.total ? s.total + ' past permissions were all used up or revoked.' : 'This wallet never gave any app permission to move its tokens.')])]));
     } else {
@@ -224,7 +244,7 @@
       el('div', { class: 'w-main' }, [
         el('div', { class: 'w-tok' }, [el('b', null, p.sym), el('span', { class: 'm' }, amount)]),
         el('div', { class: 'w-who' }, ['→ ', el('a', { href: EXP + '/address/' + p.spender, target: '_blank', rel: 'noopener' }, who)]),
-        el('div', { class: 'flags' }, [el('span', { class: 'flag ' + badge[0] }, badge[1]), el('span', { class: 'flag ' + risk[0] }, risk[1])]),
+        el('div', { class: 'flags' }, [p.official ? el('span', { class: 'flag ok' }, '✓ OFFICIAL $NORICE') : null, p.fake ? el('span', { class: 'flag bad' }, '✕ FAKE NORICE') : null, el('span', { class: 'flag ' + badge[0] }, badge[1]), el('span', { class: 'flag ' + risk[0] }, risk[1])]),
         exposure ? el('div', { class: 'w-exp' }, exposure) : null,
         note
       ]),

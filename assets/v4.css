@@ -385,3 +385,16 @@ html.menu-open{overflow:hidden}
 .w-linkbox{flex:1 1 100%;min-width:0;padding:9px 11px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:12px}
 html{scroll-padding-top:84px}
 #check{scroll-margin-top:-36px}
+/* $NORICE token section */
+.grid2.tok{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.tok-body{padding:18px}
+.tok-addr{font-size:14px;color:var(--text);background:rgba(74,106,156,.1);border:1px solid var(--line);padding:12px 14px;word-break:break-all;user-select:all}
+.tok-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.t-note{min-height:1.2em;margin:6px 0 10px;color:var(--text2)}
+.tok-body .kv{margin-top:6px}
+.tok-body .kv th a{color:var(--sky);font-family:var(--mono)}
+.tok-facts{margin:14px 0 0;padding-left:18px;color:var(--text2);font-size:14px;display:flex;flex-direction:column;gap:8px}
+.tok-use{margin-top:14px;padding:18px 22px}
+.tok-use p{margin:8px 0 0;color:var(--text2)}
+.w-tokflags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+@media (max-width:420px){.grid2.tok{grid-template-columns:1fr}.tok-btns .btn{flex:1 1 auto;justify-content:center}}
