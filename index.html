@@ -94,19 +94,20 @@
 <div class="sec-head" style="margin-bottom:0">
 <div class="eyebrow">The receipt</div>
 <h2 class="h2">Read it like a bill. <span class="dim">Not like bytecode.</span></h2>
-<p class="lead">Before anything is signed, you see what leaves, what comes back in the worst case, who is on the other side and which rules it passed. Pick a scenario.</p>
+<p class="lead">Before anything is signed, you see what leaves, what comes back in the worst case, who is on the other side and which rules it passed. Pick a scenario, or paste a real Robinhood Chain transaction and read it the same way.</p>
 <div class="seg" id="scen" role="group" aria-label="Scenario"></div>
-<span class="micro">Demo only. No real transaction is sent.</span>
+<form id="txf" class="txf" hidden novalidate><label for="txh" class="vh">Transaction hash</label><input id="txh" placeholder="0x… transaction hash on Robinhood Chain" autocomplete="off" spellcheck="false"><button type="submit" class="btn btn-blue btn-sm">Read it</button></form>
+<span class="micro" id="scen-note">Demo only. No real transaction is sent.</span>
 </div>
 <div class="panel">
 <div class="ph"><span>Signature request</span><span id="r-risk"></span></div>
 <div class="rcpt">
 <div class="say" id="r-say"></div>
 <div>
-<div class="row"><span>You send</span><span class="m" id="r-send"></span></div>
-<div class="row"><span>Worst case back</span><span class="m" id="r-back"></span></div>
-<div class="row"><span>Other side</span><span class="m" id="r-who"></span></div>
-<div class="row"><span>Approval</span><span class="m" id="r-appr"></span></div>
+<div class="row"><span id="l-send">You send</span><span class="m" id="r-send"></span></div>
+<div class="row"><span id="l-back">Worst case back</span><span class="m" id="r-back"></span></div>
+<div class="row"><span id="l-who">Other side</span><span class="m" id="r-who"></span></div>
+<div class="row"><span id="l-appr">Approval</span><span class="m" id="r-appr"></span></div>
 </div>
 <div class="flags" id="r-flags"></div>
 <div class="verdict" id="r-verdict"></div>
