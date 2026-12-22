@@ -56,7 +56,9 @@ button { font: inherit; cursor: pointer; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--amber); }
-@media (max-width: 760px) { .nav-links { display: none; } }
+.site-nav .btn { white-space: nowrap; }
+@media (max-width: 1180px) { .nav-links { gap: 16px; font-size: 12px; } }
+@media (max-width: 980px) { .nav-links { display: none; } }
 
 /* buttons */
 .btn { display: inline-block; font-family: var(--mono); letter-spacing: 0.08em; padding: 14px 20px; border: 1px solid var(--line); color: var(--text); background: transparent; }
@@ -128,3 +130,13 @@ table.t tbody tr:last-child td, table.t tbody tr:last-child th { border-bottom: 
 .docs-main p, .docs-main li { color: var(--text-2); }
 .docs-main p { margin: 0; }
 .docs-main table.t th[scope="row"] { font-family: var(--mono); font-weight: 500; color: var(--amber); }
+
+/* trust */
+.never-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.never { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.never p { margin: 0; color: var(--text-2); font-size: 15px; }
+.status-list { list-style: none; margin: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
+.status-list li { display: flex; gap: 12px; }
+.status-list li span { flex: none; color: var(--faint); }
+.status-list li.done { color: var(--text-2); }
+.status-list li.done span { color: var(--green); }
