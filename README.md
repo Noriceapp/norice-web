@@ -8,10 +8,10 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Landing page, including the live receipt reader |
+| `index.html` | Landing page with the wallet check, simulator and receipt reader |
 | `docs.html` | How Norice works, with what is live today |
 | `terms.html`, `privacy.html` | Early-access legal pages |
-| `thanks.html`, `404.html` | Waitlist thank-you and not-found pages |
+| `404.html` | Not-found page |
 | `assets/v4.css` | All styles |
 | `assets/v4.js` | Landing page interactions and the receipt reader |
 | `assets/page.js` | Menu drawer, scroll and swipe animations (every page) |
@@ -23,8 +23,6 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 ## Deploying
 
 Netlify builds only the `main` branch. Work happens on `dev`; merging `dev` into `main` publishes the site (one deploy).
-
-The waitlist uses Netlify Forms (form name `waitlist`); entries appear under **Forms** in the Netlify dashboard.
 
 ## Notes
 

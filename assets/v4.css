@@ -374,3 +374,11 @@ html.menu-open{overflow:hidden}
 .w-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 @media (max-width:520px){.w-list{max-height:none;overflow:visible;padding-right:0}.w-sum{grid-template-columns:repeat(3,auto)}.w-addr{display:none}.w-row{flex-direction:column}.w-row .btn{align-self:stretch;justify-content:center}}
 .verdict{flex-wrap:wrap}
+.simf textarea{flex:1 1 100%;min-width:0;padding:10px 12px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+.simf textarea:focus{outline:none;border-color:var(--sky)}
+.tools{display:flex;flex-direction:column}
+.tools a{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-bottom:1px solid var(--line);color:var(--text);transition:background .2s}
+.tools a:last-child{border-bottom:0}
+.tools a:hover{background:rgba(74,106,156,.1);color:var(--text)}
+.tools b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
+.tools a>span:last-child{color:var(--muted);font-size:14px}

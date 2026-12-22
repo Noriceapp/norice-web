@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs · Norice</title>
-<meta name="description" content="How Norice works: wallet check, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
+<meta name="description" content="How Norice works: wallet check, simulator, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
 <meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://norice.netlify.app/docs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norice">
 <meta property="og:title" content="Docs · Norice">
-<meta property="og:description" content="How Norice works: wallet check, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
+<meta property="og:description" content="How Norice works: wallet check, simulator, receipts, guardrails, allowances, agents and the $NORICE contract, with what is live today.">
 <meta property="og:image" content="https://norice.netlify.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
 <div class="wrap">
 <a href="/" class="brand" aria-label="Norice home"><svg fill="#5A7DB2" aria-hidden="true"><use href="#star"/></svg>norice</a>
 <nav class="links" id="main-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#check">Wallet check</a><a href="/#receipt">Receipt</a><a href="/#rules">Guardrails</a><a href="/#trust">Trust</a><a href="/#roadmap">Roadmap</a><a href="/#pricing">Pricing</a><a href="/docs.html">Docs</a></nav>
-<div class="nav-end"><a href="/#list" class="btn btn-blue btn-sm">Join waitlist</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+<div class="nav-end"><a href="/#check" class="btn btn-blue btn-sm">Check wallet</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div>
 </header>
 
@@ -39,6 +39,7 @@
 <a href="#flow">How a request flows</a>
 <span class="flabel">FEATURES</span>
 <a href="#wallet">Wallet check</a>
+<a href="#simulate">Simulator</a>
 <a href="#receipts">Receipts</a>
 <a href="#guardrails">Guardrails</a>
 <a href="#allowances">Allowances</a>
@@ -75,6 +76,18 @@
 <li>a Revoke button that asks your own wallet to set the permission back to zero.</li>
 </ul>
 <p>Revoking is an ordinary transaction that you approve in your wallet and pay a small network fee for. It cannot move or spend anything. Share a result with a link like <span class="m">norice.netlify.app/?wallet=0x…</span>.</p>
+</section>
+
+<section id="simulate">
+<h2>Simulate before you sign <span class="status-pill live">LIVE</span></h2>
+<p>Paste the transaction an agent, an app or your wallet wants you to sign into the <a href="/#receipt">simulator</a>. Norice runs it against the current state of Robinhood Chain in a sandbox, without signing or sending anything, and shows what would leave the wallet, what would come back, which permissions it would grant, whether it would fail, and the network fee.</p>
+<div class="codebox">{
+  "from": "0x… the wallet that would sign",
+  "to": "0x… the contract or address",
+  "value": "0",            (wei, hex, or like "0.01 ETH")
+  "data": "0x…"
+}</div>
+<p>A raw <span class="m">eth_sendTransaction</span> request from an agent works too. The result is what would happen right now; prices and balances can change before you actually sign.</p>
 </section>
 
 <section id="receipts">
@@ -114,7 +127,7 @@
 <p>Your own agents will reach Norice through an MCP server and a chat-completions style API. By design there is no signing tool: the most an agent can do is ask your wallet for a signature.</p>
 <div class="codebox">tools: read_chain · plan · simulate · request_signature · get_policy
 (no sign tool, ever)</div>
-<p>Access opens to early-access builders first. <a href="/#list">Join the waitlist</a> to be told when it does.</p>
+<p>Access opens to builders first; it is on the <a href="/#roadmap">roadmap</a>.</p>
 </section>
 
 <section id="security">
@@ -123,7 +136,7 @@
 <li><b>Keys:</b> your key stays in your wallet. Norice servers hold nothing that can move your funds.</li>
 <li><b>Prompt injection:</b> token names, onchain data and web content are treated as untrusted. Your rules and the simulator decide what is allowed, not the model.</li>
 <li><b>Limits live onchain:</b> once allowances launch, they cannot exceed the rules stored in your own smart wallet, even if Norice's servers were compromised.</li>
-<li><b>Review:</b> an independent audit and a public bug bounty come before allowances go live. Until then, please report security issues privately through the waitlist form.</li>
+<li><b>Review:</b> an independent audit and a public bug bounty come before allowances go live. Until then, a private security contact will be published on this page.</li>
 </ul>
 </section>
 
